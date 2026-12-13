@@ -1,0 +1,2343 @@
+@charset "UTF-8";
+/* ==========================================
+   ROYAL FEAST - FAVOURITES MANAGEMENT
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+/* ROOT VARIABLES */
+
+:root {
+
+    --navy-dark: #101923;
+    --navy-card: #192632;
+    --navy-light: #202e3c;
+
+    --gold: #d7b46a;
+    --gold-light: #f3dda0;
+    --gold-dark: #b89046;
+
+    --white: #f2f6fc;
+    --muted: #a9b8c9;
+
+    --border: rgba(216, 190, 137, 0.16);
+
+    --green: #9bd8bf;
+    --red: #efa0ac;
+}
+
+
+/* RESET */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+
+    color: var(--white);
+
+    min-height: 100vh;
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            #23313e 0%,
+            transparent 45%
+        ),
+
+        linear-gradient(
+            135deg,
+            #17222d,
+            #0e1620
+        );
+}
+
+a {
+
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+
+    font-family: inherit;
+}
+
+
+/* NAVIGATION BAR */
+
+.fav-navbar {
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px 6%;
+
+    background: rgba(14, 22, 32, 0.97);
+
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(18px);
+}
+
+.fav-brand {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold-light);
+
+    font-size: 32px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.fav-back {
+
+    color: var(--gold-light);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 13px 24px;
+
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.fav-back:hover {
+
+    border-color: var(--gold);
+
+    background: rgba(215, 180, 106, 0.08);
+}
+
+
+/* MAIN CONTAINER */
+
+.fav-container {
+
+    width: 88%;
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 55px 0 70px;
+}
+
+
+/* PAGE HEADING */
+
+.fav-page-heading {
+
+    margin-bottom: 36px;
+
+    animation: favEntry 0.6s ease;
+}
+
+.fav-eyebrow {
+
+    display: block;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    color: var(--gold);
+
+    letter-spacing: 2.5px;
+}
+
+.fav-page-heading h1 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(48px, 6vw, 78px);
+
+    font-weight: 600;
+
+    color: var(--gold-light);
+
+    margin: 12px 0;
+}
+
+.fav-page-heading p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* STATISTICS */
+
+.fav-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.fav-stat-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 28px;
+
+    background: linear-gradient(
+        135deg,
+        #1c2936,
+        #16212c
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    transition: all 0.3s ease;
+}
+
+.fav-stat-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color: var(--gold-dark);
+}
+
+.fav-stat-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    color: var(--gold-light);
+
+    font-size: 29px;
+
+    background: rgba(215, 180, 106, 0.09);
+
+    border-radius: 12px;
+}
+
+.fav-stat-card div span {
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.fav-stat-card strong {
+
+    display: block;
+
+    color: var(--gold-light);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 36px;
+
+    margin-top: 5px;
+}
+
+
+/* FILTER TABS */
+
+.fav-tabs {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-bottom: 26px;
+
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 35px;
+}
+
+.fav-tab {
+
+    padding: 13px 24px;
+
+    color: var(--muted);
+
+    background: var(--navy-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.fav-tab:hover {
+
+    border-color: var(--gold);
+
+    color: var(--gold-light);
+}
+
+.fav-tab.selected {
+
+    background: linear-gradient(
+        110deg,
+        var(--gold-light),
+        var(--gold-dark)
+    );
+
+    color: var(--navy-dark);
+
+    border-color: var(--gold);
+}
+
+
+/* SECTION HEADING */
+
+.fav-section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.fav-section-heading h2 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 34px;
+
+    color: var(--gold-light);
+}
+
+.fav-section-heading span {
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* FAVOURITES GRID */
+
+.fav-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+
+/* FAVOURITE CARD */
+
+.fav-card {
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #1c2936,
+        #15202b
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+
+    transition: all 0.35s ease;
+
+    animation: favEntry 0.6s ease;
+}
+
+.fav-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: rgba(215, 180, 106, 0.65);
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+
+/* FOOD AND RESTAURANT IMAGE */
+
+.fav-image-wrap {
+
+    position: relative;
+
+    height: 235px;
+
+    overflow: hidden;
+
+    background: var(--navy-dark);
+}
+
+.fav-image {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.fav-card:hover .fav-image {
+
+    transform: scale(1.06);
+}
+
+.fav-image-placeholder {
+
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--gold);
+
+    font-size: 60px;
+}
+
+
+/* REMOVE FAVOURITE HEART */
+
+.fav-heart-form {
+
+    position: absolute;
+
+    top: 16px;
+    right: 16px;
+}
+
+.fav-heart {
+
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: rgba(16, 25, 35, 0.90);
+
+    border: 1px solid rgba(239, 160, 172, 0.35);
+
+    border-radius: 50%;
+
+    color: var(--red);
+
+    cursor: pointer;
+
+    font-size: 23px;
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.3s ease;
+}
+
+.fav-heart:hover {
+
+    transform: scale(1.1);
+
+    background: #733d4c;
+
+    color: #ffffff;
+}
+
+
+/* CARD CONTENT */
+
+.fav-card-content {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 14px;
+
+    padding: 25px;
+}
+
+.fav-card-content h3 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold-light);
+
+    font-size: 30px;
+
+    line-height: 1.15;
+}
+
+.fav-restaurant-name {
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+.fav-price-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 12px 0;
+}
+
+.fav-price {
+
+    color: var(--gold-light);
+
+    font-size: 25px;
+
+    font-weight: 600;
+}
+
+
+/* AVAILABILITY STATUS */
+
+.fav-availability {
+
+    display: inline-flex;
+
+    align-self: flex-start;
+
+    align-items: center;
+
+    padding: 7px 12px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+}
+
+.fav-availability.available {
+
+    color: var(--green);
+
+    background: rgba(155, 216, 191, 0.08);
+
+    border: 1px solid rgba(155, 216, 191, 0.22);
+}
+
+.fav-availability.unavailable {
+
+    color: var(--red);
+
+    background: rgba(239, 160, 172, 0.08);
+
+    border: 1px solid rgba(239, 160, 172, 0.22);
+}
+
+.fav-unavailable-note {
+
+    font-size: 12px;
+
+    color: var(--red);
+
+    line-height: 1.7;
+}
+
+
+/* RESTAURANT DETAILS */
+
+.fav-restaurant-meta {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    color: var(--gold-light);
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+
+    padding: 15px 0;
+
+    font-size: 13px;
+}
+
+.fav-address {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* BUTTONS */
+
+.fav-gold-button,
+.fav-outline-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 15px 20px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.fav-gold-button {
+
+    background: linear-gradient(
+        110deg,
+        #f3dda0,
+        #c29a4c
+    );
+
+    color: #101923;
+
+    border: 1px solid var(--gold);
+
+    margin-top: auto;
+}
+
+.fav-gold-button:hover:not(:disabled) {
+
+    box-shadow: 0 6px 24px rgba(215, 180, 106, 0.25);
+
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        110deg,
+        #fff0c0,
+        #d7b46a
+    );
+}
+
+.fav-gold-button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+.fav-outline-button {
+
+    color: var(--gold-light);
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+}
+
+.fav-outline-button:hover {
+
+    border-color: var(--gold);
+
+    background: rgba(215, 180, 106, 0.06);
+}
+
+
+/* EMPTY STATE */
+
+.fav-empty {
+
+    text-align: center;
+
+    padding: 65px 25px;
+
+    background: var(--navy-card);
+
+    border: 1px dashed var(--border);
+
+    border-radius: 20px;
+}
+
+.fav-empty-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 95px;
+    height: 95px;
+
+    margin: 0 auto 25px;
+
+    border: 1px solid var(--gold-dark);
+
+    border-radius: 50%;
+
+    color: var(--gold-light);
+
+    font-size: 48px;
+
+    background: rgba(215, 180, 106, 0.06);
+}
+
+.fav-empty h2 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold-light);
+
+    font-size: 38px;
+}
+
+.fav-empty p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    max-width: 500px;
+
+    margin: 18px auto 26px;
+}
+
+.fav-empty .fav-gold-button {
+
+    width: fit-content;
+
+    margin: auto;
+}
+
+
+/* SUCCESS AND ERROR ALERTS */
+
+.fav-alert {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    padding: 22px 25px;
+
+    margin-bottom: 28px;
+
+    border: 1px solid;
+
+    border-left-width: 4px;
+
+    border-radius: 12px;
+
+    animation: favEntry 0.4s ease;
+}
+
+.fav-alert-success {
+
+    background: rgba(155, 216, 191, 0.07);
+
+    border-color: rgba(155, 216, 191, 0.25);
+
+    color: var(--green);
+}
+
+.fav-alert-error {
+
+    background: rgba(239, 160, 172, 0.07);
+
+    border-color: rgba(239, 160, 172, 0.25);
+
+    color: var(--red);
+}
+
+.fav-alert-icon {
+
+    font-size: 27px;
+
+    flex-shrink: 0;
+}
+
+.fav-alert strong {
+
+    font-size: 15px;
+}
+
+.fav-alert p {
+
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.fav-alert a {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    color: var(--gold-light);
+
+    font-size: 12px;
+
+    text-decoration: underline;
+}
+
+
+/* ROYAL MESSAGE */
+
+.fav-royal-message {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 24px;
+
+    padding: 30px;
+
+    margin-top: 45px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    background: rgba(215, 180, 106, 0.035);
+}
+
+.fav-royal-message > span {
+
+    color: var(--gold-light);
+
+    font-size: 45px;
+}
+
+.fav-royal-message h3 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold-light);
+
+    font-size: 29px;
+}
+
+.fav-royal-message p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 8px;
+
+    line-height: 1.8;
+}
+
+.fav-secure-note {
+
+    text-align: center;
+
+    color: var(--gold);
+
+    letter-spacing: 2px;
+
+    font-size: 10px;
+
+    margin-top: 35px;
+}
+
+
+/* FOOTER */
+
+.fav-footer {
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+    background: #0e1620;
+
+    border-top: 1px solid var(--border);
+}
+
+.fav-footer h3 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold-light);
+
+    font-size: 28px;
+
+    letter-spacing: 3px;
+}
+
+.fav-footer p {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-top: 12px;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+
+    outline: 2px solid var(--gold-light);
+
+    outline-offset: 4px;
+}
+
+
+/* ANIMATION */
+
+@keyframes favEntry {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1050px) {
+
+    .fav-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fav-stat-card {
+
+        padding: 20px;
+
+        gap: 12px;
+    }
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .fav-container {
+
+        width: 92%;
+
+        padding-top: 35px;
+    }
+
+    .fav-navbar {
+
+        padding: 18px 4%;
+
+        gap: 10px;
+    }
+
+    .fav-brand {
+
+        font-size: 21px;
+
+        letter-spacing: 1px;
+    }
+
+    .fav-back {
+
+        font-size: 11px;
+
+        padding: 10px 12px;
+    }
+
+    .fav-stats,
+    .fav-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .fav-stat-card {
+
+        padding: 20px;
+    }
+
+    .fav-page-heading h1 {
+
+        font-size: 48px;
+    }
+
+    .fav-section-heading h2 {
+
+        font-size: 26px;
+    }
+
+    .fav-tab {
+
+        flex: 1;
+
+        text-align: center;
+
+        padding: 12px;
+    }
+
+    .fav-image-wrap {
+
+        height: 230px;
+    }
+
+    .fav-card-content {
+
+        padding: 20px;
+    }
+
+    .fav-royal-message {
+
+        padding: 20px;
+
+        align-items: flex-start;
+    }
+
+    .fav-royal-message h3 {
+
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   ROYAL FEAST - FAVOURITES ENHANCEMENT
+=========================================== */
+
+.rf-favourites-page {
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+    --rf-px: 0px;
+    --rf-py: 0px;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(215,180,106,.07),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0c1424,
+            #172538,
+            #0d1521
+        );
+
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+=========================================== */
+
+.rf-favourites-page .fav-container {
+
+    width: 90%;
+    max-width: 1450px;
+
+    padding-top: 35px;
+
+}
+
+
+/* ==========================================
+   CINEMATIC FAVOURITES BANNER
+=========================================== */
+
+.rf-favourites-page .rf-fav-banner {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 410px;
+
+    padding: 45px 35px 65px;
+
+    margin-bottom: 32px;
+
+    text-align: center;
+
+    background: #101923;
+
+    border: 1px solid rgba(215,180,106,.25);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.25);
+
+}
+
+
+/* BACKGROUND IMAGE */
+
+.rf-fav-banner-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -3;
+
+    background-image:
+        url("../images/favourites-banner.jpg");
+
+    background-size: cover;
+
+    background-position: center 45%;
+
+    background-repeat: no-repeat;
+
+    filter: brightness(.85);
+
+    pointer-events: none;
+
+    transition:
+        transform .9s cubic-bezier(.2,.7,.2,1),
+        filter .9s ease;
+
+}
+
+
+/* DARK OVERLAY */
+
+.rf-fav-banner-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,14,25,.88),
+            rgba(8,14,25,.55),
+            rgba(8,14,25,.88)
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* MOUSE FOLLOW SPOTLIGHT */
+
+.rf-fav-banner-light {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(243,221,160,var(--rf-opacity)),
+            transparent 280px
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* INNER GOLD BORDER */
+
+.rf-favourites-page .rf-fav-banner::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border: 1px solid rgba(215,180,106,.18);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   BANNER CONTENT
+=========================================== */
+
+.rf-fav-banner-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 850px;
+
+    animation: rfFavReveal .9s ease both;
+
+}
+
+.rf-fav-banner-content .fav-eyebrow {
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #f3dda0;
+
+}
+
+.rf-favourites-page .rf-fav-banner h1 {
+
+    color: #ffffff;
+
+    font-size: clamp(46px, 6vw, 80px);
+
+    line-height: 1.1;
+
+    margin: 12px 0 20px;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,.6);
+
+}
+
+.rf-fav-banner h1 span {
+
+    color: #f3dda0;
+
+}
+
+.rf-favourites-page .rf-fav-banner p {
+
+    color: #e3e7ee;
+
+    font-size: 14px;
+
+    max-width: 600px;
+
+    line-height: 1.9;
+
+    margin: auto;
+
+}
+
+@keyframes rfFavReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(22px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   ANIMATED HEART
+=========================================== */
+
+.rf-fav-hero-heart {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 22px auto 10px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(243,221,160,.45);
+
+    background: rgba(215,180,106,.08);
+
+    color: #f3dda0;
+
+    font-size: 42px;
+
+    box-shadow:
+        0 0 25px rgba(215,180,106,.15);
+
+    animation: rfFavHeart 3s ease-in-out 3;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-fav-hero-heart:hover {
+
+    transform: scale(1.13);
+
+    box-shadow:
+        0 0 35px rgba(215,180,106,.35);
+
+}
+
+@keyframes rfFavHeart {
+
+    0%, 100% {
+
+        scale: 1;
+
+    }
+
+    50% {
+
+        scale: 1.07;
+
+        box-shadow:
+            0 0 30px rgba(215,180,106,.28);
+
+    }
+
+}
+
+
+/* ==========================================
+   GOLDEN BANNER DIVIDER
+=========================================== */
+
+.rf-fav-divider {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    color: #d7b46a;
+
+    font-size: 24px;
+
+    margin: 24px 0;
+
+}
+
+.rf-fav-divider span {
+
+    height: 1px;
+
+    width: 85px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d7b46a,
+            transparent
+        );
+
+}
+
+
+/* ==========================================
+   BANNER NAVIGATION BUTTONS
+=========================================== */
+
+.rf-fav-banner-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px;
+
+}
+
+.rf-fav-banner-buttons a {
+
+    display: inline-block;
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 12px 22px;
+
+    border: 1px solid rgba(215,180,106,.6);
+
+    border-radius: 8px;
+
+    color: #f3dda0;
+
+    background: rgba(255,255,255,.035);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    transition:
+        transform .35s ease,
+        color .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-fav-banner-buttons a:first-child {
+
+    color: #101923;
+
+    background:
+        linear-gradient(
+            110deg,
+            #f3dda0,
+            #b89046
+        );
+
+}
+
+.rf-fav-banner-buttons a:hover {
+
+    background: #d7b46a;
+
+    color: #101923;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 25px rgba(215,180,106,.3);
+
+}
+
+.rf-fav-banner-caption {
+
+    position: absolute;
+
+    right: 28px;
+
+    bottom: 22px;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #f3dda0;
+
+}
+
+
+/* ==========================================
+   FLOATING GOLDEN PARTICLES
+=========================================== */
+
+.rf-fav-particle {
+
+    position: absolute;
+
+    color: rgba(243,221,160,.75);
+
+    pointer-events: none;
+
+    animation: rfFavFloat 6s ease-in-out infinite;
+
+}
+
+.particle-one {
+
+    left: 12%;
+
+    top: 22%;
+
+    font-size: 28px;
+
+}
+
+.particle-two {
+
+    right: 13%;
+
+    top: 20%;
+
+    font-size: 34px;
+
+    animation-delay: -2s;
+
+}
+
+.particle-three {
+
+    left: 19%;
+
+    bottom: 18%;
+
+    font-size: 20px;
+
+    animation-delay: -3s;
+
+}
+
+.particle-four {
+
+    right: 8%;
+
+    bottom: 25%;
+
+    font-size: 18px;
+
+    animation-delay: -4s;
+
+}
+
+@keyframes rfFavFloat {
+
+    0%, 100% {
+
+        transform:
+            translateY(0)
+            rotate(0);
+
+        opacity: .55;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-14px)
+            rotate(10deg);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOUSE RESPONSIVE BANNER MOVEMENT
+=========================================== */
+
+@media (hover: hover)
+    and (pointer: fine)
+    and (prefers-reduced-motion: no-preference) {
+
+    .rf-fav-banner:hover .rf-fav-banner-image {
+
+        transform:
+            translate(
+                var(--rf-px),
+                var(--rf-py)
+            )
+            scale(1.10);
+
+        filter: brightness(.95);
+
+    }
+
+}
+
+
+/* ==========================================
+   PREMIUM STATISTICS CARDS
+=========================================== */
+
+.rf-favourites-page .fav-stat-card {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(215,180,106,var(--rf-opacity)),
+            transparent 200px
+        ),
+        linear-gradient(
+            135deg,
+            #223247,
+            #142033
+        );
+
+    border: 1px solid rgba(215,180,106,.22);
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 10px 28px rgba(0,0,0,.15);
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-favourites-page .fav-stat-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 15%;
+
+    right: 15%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #f3dda0,
+            transparent
+        );
+
+    pointer-events: none;
+
+}
+
+.rf-favourites-page .fav-stat-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: #d7b46a;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.25),
+        0 0 22px rgba(215,180,106,.09);
+
+}
+
+.rf-favourites-page .fav-stat-icon {
+
+    border: 1px solid rgba(215,180,106,.25);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-favourites-page .fav-stat-card:hover .fav-stat-icon {
+
+    transform:
+        scale(1.1)
+        rotate(-7deg);
+
+    box-shadow:
+        0 0 20px rgba(215,180,106,.2);
+
+}
+
+
+/* ==========================================
+   ELEGANT FAVOURITES TABS
+=========================================== */
+
+.rf-favourites-page .fav-tabs {
+
+    justify-content: center;
+
+    padding: 18px;
+
+    gap: 12px;
+
+    background: rgba(255,255,255,.025);
+
+    border: 1px solid rgba(215,180,106,.13);
+
+    border-radius: 18px;
+
+}
+
+.rf-favourites-page .fav-tab {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 40px;
+
+    padding: 14px 27px;
+
+    transition:
+        background .35s ease,
+        color .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-favourites-page .fav-tab.selected {
+
+    box-shadow:
+        0 5px 20px rgba(215,180,106,.2);
+
+}
+
+.rf-favourites-page .fav-tab:hover {
+
+    transform: translateY(-3px);
+
+    border-color: #d7b46a;
+
+    box-shadow:
+        0 5px 20px rgba(215,180,106,.12);
+
+}
+
+
+/* ==========================================
+   SECTION HEADING
+=========================================== */
+
+.rf-favourites-page .fav-section-heading {
+
+    padding: 12px 0 18px;
+
+    border-bottom:
+        1px solid rgba(215,180,106,.15);
+
+}
+
+.rf-favourites-page .fav-section-heading > span {
+
+    padding: 8px 14px;
+
+    border: 1px solid rgba(215,180,106,.18);
+
+    background: rgba(215,180,106,.05);
+
+    color: #f3dda0;
+
+    border-radius: 30px;
+
+}
+
+
+/* ==========================================
+   PREMIUM FOOD AND RESTAURANT CARDS
+=========================================== */
+
+.rf-favourites-page .fav-card {
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(215,180,106,var(--rf-opacity)),
+            transparent 240px
+        ),
+        linear-gradient(
+            145deg,
+            #223043,
+            #142033
+        );
+
+    border: 1px solid rgba(215,180,106,.18);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.18);
+
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+
+}
+
+.rf-favourites-page .fav-card:hover {
+
+    transform: translateY(-7px);
+
+    border-color: rgba(215,180,106,.7);
+
+    box-shadow:
+        0 22px 45px rgba(0,0,0,.3),
+        0 0 25px rgba(215,180,106,.09);
+
+}
+
+.rf-favourites-page .fav-image-wrap::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(8,14,25,.27),
+            transparent 55%
+        );
+
+    pointer-events: none;
+
+}
+
+.rf-favourites-page .fav-image {
+
+    transition: transform .8s ease;
+
+}
+
+.rf-favourites-page .fav-card:hover .fav-image {
+
+    transform: scale(1.10);
+
+}
+
+.rf-favourites-page .fav-card-content h3 {
+
+    transition: color .35s ease;
+
+}
+
+.rf-favourites-page .fav-card:hover .fav-card-content h3 {
+
+    color: #fff0c5;
+
+}
+
+
+/* ==========================================
+   ANIMATED REMOVE HEART BUTTON
+=========================================== */
+
+.rf-favourites-page .fav-heart-form {
+
+    z-index: 3;
+
+}
+
+.rf-favourites-page .fav-heart {
+
+    border: 1px solid rgba(239,160,172,.5);
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.2);
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-favourites-page .fav-heart:hover {
+
+    transform: scale(1.16);
+
+    background: #733d4c;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 22px rgba(239,160,172,.35);
+
+}
+
+.rf-favourites-page .fav-heart:active {
+
+    transform: scale(.9);
+
+}
+
+
+/* ==========================================
+   GOLDEN BUTTON SHINE
+=========================================== */
+
+.rf-favourites-page .fav-gold-button,
+.rf-favourites-page .fav-outline-button {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.rf-favourites-page .fav-gold-button::after,
+.rf-favourites-page .fav-outline-button::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent 20%,
+            rgba(255,255,255,.35) 50%,
+            transparent 80%
+        );
+
+    transform: translateX(-130%);
+
+    transition: transform .7s ease;
+
+    pointer-events: none;
+
+}
+
+.rf-favourites-page .fav-gold-button:not(:disabled):hover::after,
+.rf-favourites-page .fav-outline-button:hover::after {
+
+    transform: translateX(130%);
+
+}
+
+.rf-favourites-page .fav-outline-button:hover {
+
+    border-color: #d7b46a;
+
+    box-shadow:
+        0 0 18px rgba(215,180,106,.12);
+
+}
+
+/* Keep unavailable buttons disabled */
+
+.rf-favourites-page .fav-gold-button:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+
+}
+
+
+/* ==========================================
+   PREMIUM EMPTY FAVOURITES STATE
+=========================================== */
+
+.rf-favourites-page .fav-empty {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(215,180,106,var(--rf-opacity)),
+            transparent 250px
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(215,180,106,.025) 0 1px,
+            transparent 1px 30px
+        ),
+        linear-gradient(
+            135deg,
+            #1c2b40,
+            #101b2d
+        );
+
+    border: 1px solid rgba(215,180,106,.25);
+
+    border-radius: 22px;
+
+    padding: 75px 25px;
+
+}
+
+.rf-favourites-page .fav-empty::before,
+.rf-favourites-page .fav-empty::after {
+
+    position: absolute;
+
+    color: rgba(215,180,106,.08);
+
+    font-size: 100px;
+
+    pointer-events: none;
+
+}
+
+.rf-favourites-page .fav-empty::before {
+
+    content: "♡";
+
+    top: 10px;
+
+    left: 30px;
+
+}
+
+.rf-favourites-page .fav-empty::after {
+
+    content: "✧";
+
+    right: 30px;
+
+    bottom: 10px;
+
+}
+
+.rf-favourites-page .fav-empty-icon {
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(215,180,106,.16),
+            rgba(215,180,106,.025)
+        );
+
+    box-shadow:
+        0 0 35px rgba(215,180,106,.12);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+
+}
+
+.rf-favourites-page .fav-empty-icon:hover {
+
+    transform:
+        scale(1.1)
+        rotate(-8deg);
+
+    box-shadow:
+        0 0 35px rgba(215,180,106,.3);
+
+}
+
+
+/* ==========================================
+   ROYAL COLLECTION MESSAGE
+=========================================== */
+
+.rf-favourites-page .fav-royal-message {
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(215,180,106,var(--rf-opacity)),
+            transparent 250px
+        ),
+        linear-gradient(
+            135deg,
+            rgba(215,180,106,.08),
+            rgba(255,255,255,.02)
+        );
+
+    border: 1px solid rgba(215,180,106,.22);
+
+    border-radius: 18px;
+
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-favourites-page .fav-royal-message:hover {
+
+    border-color: #d7b46a;
+
+    box-shadow:
+        0 0 25px rgba(215,180,106,.1);
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+=========================================== */
+
+@media (max-width: 768px) {
+
+    .rf-favourites-page .fav-container {
+
+        width: 94%;
+
+        padding-top: 22px;
+
+    }
+
+    .rf-favourites-page .rf-fav-banner {
+
+        min-height: 360px;
+
+        padding: 40px 20px 50px;
+
+    }
+
+    .rf-fav-banner-caption {
+
+        display: none;
+
+    }
+
+    .rf-fav-particle {
+
+        font-size: 18px;
+
+    }
+
+    .rf-favourites-page .fav-tabs {
+
+        padding: 12px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+=========================================== */
+
+@media (max-width: 540px) {
+
+    .rf-favourites-page .rf-fav-banner h1 {
+
+        font-size: 44px;
+
+    }
+
+    .rf-favourites-page .rf-fav-banner p {
+
+        font-size: 12px;
+
+    }
+
+    .rf-fav-banner-content .fav-eyebrow {
+
+        font-size: 9px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+    .rf-fav-banner-buttons {
+
+        flex-direction: column;
+
+        align-items: center;
+
+    }
+
+    .rf-fav-banner-buttons a {
+
+        width: 100%;
+
+        max-width: 250px;
+
+    }
+
+    .rf-favourites-page .fav-tabs {
+
+        flex-direction: column;
+
+    }
+
+    .rf-favourites-page .fav-tab {
+
+        width: 100%;
+
+        text-align: center;
+
+    }
+
+    .rf-favourites-page .fav-section-heading {
+
+        flex-wrap: wrap;
+
+    }
+
+    .rf-favourites-page .fav-empty {
+
+        padding: 45px 20px;
+
+    }
+
+    .rf-favourites-page .fav-empty::before,
+    .rf-favourites-page .fav-empty::after {
+
+        font-size: 65px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+=========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rf-favourites-page *,
+    .rf-favourites-page *::before,
+    .rf-favourites-page *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .rf-favourites-page .rf-fav-banner-image,
+    .rf-favourites-page .fav-card:hover,
+    .rf-favourites-page .fav-card:hover .fav-image,
+    .rf-favourites-page .fav-stat-card:hover,
+    .rf-favourites-page .fav-heart:hover,
+    .rf-favourites-page .fav-tab:hover,
+    .rf-favourites-page .fav-empty-icon:hover {
+
+        transform: none !important;
+
+    }
+
+    .rf-fav-banner-light {
+
+        display: none;
+
+    }
+
+}

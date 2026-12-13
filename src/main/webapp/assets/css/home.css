@@ -1,0 +1,1197 @@
+@charset "UTF-8";
+
+/* =========================================
+   ROYAL FEAST - HOME PAGE ENHANCEMENT
+   Load after style.css
+========================================= */
+
+.royal-home {
+
+    --champagne: #f4d99d;
+    --mx: 50%;
+    --my: 50%;
+    --px: 0px;
+    --py: 0px;
+
+}
+
+
+/* =========================================
+   PREMIUM NAVBAR
+========================================= */
+
+.royal-home .home-navbar {
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    padding: 15px 5%;
+    gap: 18px;
+
+    background:
+        radial-gradient(
+            circle at var(--mx) var(--my),
+            rgba(214,173,96,.16),
+            transparent 200px
+        ),
+        linear-gradient(
+            135deg,
+            #091322,
+            #17263c
+        );
+
+    border-bottom: 1px solid rgba(214,173,96,.4);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.22);
+
+    backdrop-filter: blur(16px);
+
+}
+
+.royal-home .home-logo {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 23px;
+    white-space: nowrap;
+
+}
+
+.royal-home .home-logo .logo-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: rgba(214,173,96,.08);
+
+    border: 1px solid rgba(214,173,96,.35);
+
+    font-size: 25px;
+
+    transition:
+        transform .35s,
+        box-shadow .35s;
+
+}
+
+.royal-home .home-logo:hover .logo-icon {
+
+    transform: rotate(-9deg) scale(1.08);
+
+    box-shadow:
+        0 0 22px rgba(214,173,96,.35);
+
+}
+
+.royal-home .home-logo small {
+
+    display: block;
+
+    font: 600 8px 'DM Sans', sans-serif;
+
+    letter-spacing: 2px;
+
+    color: #d7c6a7;
+
+    margin-top: 4px;
+
+}
+
+.royal-home .home-nav {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    padding: 6px;
+
+    background: rgba(255,255,255,.025);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 40px;
+
+}
+
+.royal-home .home-nav a {
+
+    padding: 10px 13px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+
+    transition:
+        background .3s,
+        color .3s,
+        transform .3s,
+        box-shadow .3s;
+
+}
+
+.royal-home .home-nav a::after {
+
+    display: none;
+
+}
+
+.royal-home .home-nav a:hover,
+.royal-home .home-nav a.active {
+
+    background:
+        linear-gradient(
+            120deg,
+            #f4d99d,
+            #bd934a
+        );
+
+    color: #101a2d;
+
+    box-shadow:
+        0 4px 20px rgba(214,173,96,.2);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* =========================================
+   CUSTOMER ACCOUNT NAVIGATION
+========================================= */
+
+.royal-home .home-actions {
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+
+}
+
+.royal-home .home-actions .primary-btn,
+.royal-home .home-actions .secondary-btn,
+.royal-home .home-actions .logout-btn,
+.royal-home .home-cart,
+.royal-home .home-account summary {
+
+    padding: 11px 14px;
+
+    font-size: 12px;
+
+    border-radius: 9px;
+
+}
+
+.royal-home .home-cart,
+.royal-home .home-account summary {
+
+    color: var(--champagne);
+
+    border: 1px solid rgba(214,173,96,.27);
+
+    cursor: pointer;
+
+    transition: background .25s;
+
+}
+
+.royal-home .home-cart:hover,
+.royal-home .home-account summary:hover {
+
+    background: rgba(214,173,96,.14);
+
+}
+
+.royal-home .home-account {
+
+    position: relative;
+
+}
+
+.royal-home .home-account summary {
+
+    list-style: none;
+
+    white-space: nowrap;
+
+}
+
+.royal-home .home-account summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.royal-home .home-account-links {
+
+    position: absolute;
+
+    top: calc(100% + 12px);
+    right: 0;
+
+    min-width: 190px;
+
+    padding: 8px;
+
+    background: #142236;
+
+    border: 1px solid rgba(214,173,96,.35);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.35);
+
+    z-index: 1001;
+
+}
+
+.royal-home .home-account-links a {
+
+    display: block;
+
+    color: #eee8dd;
+
+    font-size: 13px;
+
+    padding: 12px;
+
+    border-radius: 7px;
+
+    transition:
+        background .3s,
+        color .3s;
+
+}
+
+.royal-home .home-account-links a:hover {
+
+    color: var(--champagne);
+
+    background: rgba(255,255,255,.05);
+
+}
+
+
+/* =========================================
+   CINEMATIC HERO SECTION
+========================================= */
+
+.royal-home .hero {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background: #101a2d;
+
+    min-height: 680px;
+
+}
+
+.royal-home .home-hero-image {
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    background:
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4")
+        center/cover no-repeat;
+
+    transition:
+        transform .8s cubic-bezier(.2,.7,.2,1);
+
+    pointer-events: none;
+
+}
+
+.royal-home .hero-overlay {
+
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9,17,31,.97) 0%,
+            rgba(13,23,39,.88) 40%,
+            rgba(15,24,37,.30) 100%
+        );
+
+    pointer-events: none;
+
+}
+
+.royal-home .home-hero-spot {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at var(--mx) var(--my),
+            rgba(234,200,120,.18),
+            transparent 280px
+        );
+
+    opacity: 0;
+
+    transition: opacity .35s;
+
+    pointer-events: none;
+
+}
+
+.royal-home .hero:hover .home-hero-spot {
+
+    opacity: 1;
+
+}
+
+.royal-home .hero-content {
+
+    z-index: 1;
+
+}
+
+.royal-home .hero h1 span {
+
+    text-shadow:
+        0 0 32px rgba(214,173,96,.16);
+
+}
+
+.royal-home .hero-features > div {
+
+    border-left:
+        1px solid rgba(214,173,96,.45);
+
+    padding-left: 15px;
+
+}
+
+.royal-home .home-scroll {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 24px;
+
+    transform: translateX(-50%);
+
+    border: 1px solid rgba(244,217,157,.47);
+
+    color: #f4d99d;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 20px;
+
+    z-index: 2;
+
+    transition:
+        background .3s,
+        box-shadow .3s;
+
+}
+
+.royal-home .home-scroll:hover {
+
+    background: rgba(214,173,96,.20);
+
+    box-shadow:
+        0 0 22px rgba(214,173,96,.25);
+
+}
+
+
+/* =========================================
+   ANIMATED GOLDEN TEXT RIBBON
+========================================= */
+
+.royal-home .royal-ribbon {
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            100deg,
+            #b88d45,
+            #f0d597,
+            #b88d45
+        );
+
+    color: #101a2d;
+
+    padding: 13px 0;
+
+}
+
+.royal-home .royal-ribbon > div {
+
+    display: flex;
+
+    width: max-content;
+
+    animation:
+        rf-home-marquee 32s linear infinite;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.royal-home .royal-ribbon:hover > div {
+
+    animation-play-state: paused;
+
+}
+
+@keyframes rf-home-marquee {
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =========================================
+   MORE THAN FOOD - ELEGANT BACKGROUND
+========================================= */
+
+.royal-home .intro-section,
+.royal-home .specialties-section {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at var(--mx) var(--my),
+            rgba(237,201,108,.27),
+            transparent 280px
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(189,160,106,.045) 0 1px,
+            transparent 1px 26px
+        ),
+        linear-gradient(
+            125deg,
+            #e8dcc4,
+            #fffaf0 50%,
+            #e9dbc1
+        );
+
+}
+
+.royal-home .intro-section::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 16px;
+
+    border: 1px solid rgba(182,153,96,.33);
+
+    z-index: -1;
+
+    pointer-events: none;
+
+}
+
+.royal-home .section-heading {
+
+    position: relative;
+
+}
+
+.royal-home .section-heading .section-subtitle {
+
+    color: #89662e;
+
+}
+
+.royal-home .home-divider {
+
+    color: #a58245;
+
+    letter-spacing: 4px;
+
+    margin: 16px 0;
+
+}
+
+.royal-home .home-ornament {
+
+    position: absolute;
+
+    z-index: -1;
+
+    font-size: 115px;
+
+    color: rgba(184,153,91,.33);
+
+    pointer-events: none;
+
+    animation:
+        rf-home-float 8s ease-in-out infinite;
+
+}
+
+.royal-home .ornament-left {
+
+    top: 22px;
+    left: 20px;
+
+}
+
+.royal-home .ornament-right {
+
+    bottom: 20px;
+    right: 20px;
+
+    animation-delay: -4s;
+
+}
+
+@keyframes rf-home-float {
+
+    50% {
+
+        transform:
+            translateY(12px)
+            rotate(9deg);
+
+    }
+
+}
+
+
+/* =========================================
+   INTERACTIVE ROYAL PROMISE CARDS
+========================================= */
+
+.royal-home .promise-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at var(--mx) var(--my),
+            rgba(237,212,156,.53),
+            transparent 180px
+        ),
+        linear-gradient(
+            145deg,
+            #fffdf8,
+            rgba(255,255,255,.72)
+        );
+
+    border: 1px solid rgba(189,160,106,.33);
+
+    border-radius: 15px;
+
+    padding: 43px 25px;
+
+    box-shadow:
+        0 10px 28px rgba(52,43,23,.06);
+
+}
+
+.royal-home .promise-number {
+
+    position: absolute;
+
+    right: 18px;
+    top: 12px;
+
+    color: #a78b59;
+
+    font:
+        24px 'Cormorant Garamond', serif;
+
+}
+
+.royal-home .promise-icon {
+
+    width: 70px;
+    height: 70px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(214,173,96,.33);
+
+    border-radius: 50%;
+
+    margin: 0 auto 18px;
+
+    background: rgba(214,173,96,.06);
+
+    transition:
+        transform .35s,
+        box-shadow .35s;
+
+}
+
+.royal-home .promise-card:hover {
+
+    transform: translateY(-9px);
+
+    border-color: #b48c42;
+
+    box-shadow:
+        0 16px 35px rgba(52,43,23,.15);
+
+}
+
+.royal-home .promise-card:hover .promise-icon {
+
+    transform:
+        scale(1.1)
+        rotate(-8deg);
+
+    box-shadow:
+        0 0 24px rgba(214,173,96,.27);
+
+}
+
+
+/* =========================================
+   FEATURED RESTAURANTS
+========================================= */
+
+.royal-home .restaurants-section {
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #27364e,
+            #101a2d 65%
+        );
+
+}
+
+.royal-home .restaurant-card,
+.royal-home .food-card {
+
+    border-radius: 13px;
+
+    border: 1px solid rgba(214,173,96,.20);
+
+}
+
+.royal-home .restaurant-card:hover,
+.royal-home .food-card:hover {
+
+    border-color: #d6ad60;
+
+}
+
+.royal-home .restaurant-image img {
+
+    transition:
+        transform .7s ease;
+
+}
+
+.royal-home .restaurant-card:hover img {
+
+    transform: scale(1.09);
+
+}
+
+.royal-home .restaurant-info .view-link {
+
+    display: inline-block;
+
+    margin-top: 16px;
+
+    padding: 9px 15px;
+
+    border: 1px solid rgba(214,173,96,.33);
+
+    border-radius: 5px;
+
+    transition:
+        background .3s,
+        color .3s;
+
+}
+
+.royal-home .restaurant-info .view-link:hover {
+
+    background: #d6ad60;
+
+    color: #101a2d;
+
+}
+
+
+/* =========================================
+   SIGNATURE FOOD CARDS
+========================================= */
+
+.royal-home .home-food-image {
+
+    overflow: hidden;
+
+}
+
+.royal-home .home-food-image img {
+
+    display: block;
+
+    transition:
+        transform .7s ease;
+
+}
+
+.royal-home .food-card:hover img {
+
+    transform: scale(1.08);
+
+}
+
+.royal-home .filter-btn {
+
+    transition:
+        background .3s,
+        color .3s,
+        transform .3s,
+        box-shadow .3s;
+
+}
+
+.royal-home .filter-btn:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 7px 18px rgba(16,26,45,.13);
+
+}
+
+.royal-home .food-bottom a {
+
+    transition: color .3s;
+
+}
+
+.royal-home .food-bottom a:hover {
+
+    color: #89662e;
+
+    text-decoration: underline;
+
+}
+
+
+/* =========================================
+   GOLD BUTTON SHINING ANIMATION
+========================================= */
+
+.royal-home .primary-btn,
+.royal-home .secondary-btn,
+.royal-home .logout-btn {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.royal-home .primary-btn::after,
+.royal-home .secondary-btn::after,
+.royal-home .logout-btn::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent,
+            rgba(255,255,255,.27),
+            transparent
+        );
+
+    transform: translateX(-120%);
+
+    transition:
+        transform .65s;
+
+    pointer-events: none;
+
+}
+
+.royal-home .primary-btn:hover::after,
+.royal-home .secondary-btn:hover::after,
+.royal-home .logout-btn:hover::after {
+
+    transform: translateX(120%);
+
+}
+
+.royal-home .hero-buttons a:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 25px rgba(214,173,96,.3);
+
+}
+
+
+/* =========================================
+   ROYAL OFFER SECTION
+========================================= */
+
+.royal-home .offer-section {
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at var(--mx) var(--my),
+            rgba(214,173,96,.16),
+            transparent 250px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(16,26,45,.96),
+            rgba(45,25,40,.72)
+        ),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0")
+        center/cover no-repeat;
+
+}
+
+
+/* =========================================
+   PREMIUM FOOTER
+========================================= */
+
+.royal-home .home-footer {
+
+    background:
+        radial-gradient(
+            circle at var(--mx) var(--my),
+            rgba(214,173,96,.13),
+            transparent 250px
+        ),
+        linear-gradient(
+            125deg,
+            #081223,
+            #17273e
+        );
+
+    border-top:
+        1px solid rgba(214,173,96,.47);
+
+}
+
+.royal-home .home-footer
+.footer-main > div:not(:first-child) a {
+
+    width: fit-content;
+
+    transition:
+        color .3s,
+        transform .3s;
+
+}
+
+.royal-home .home-footer
+.footer-main > div:not(:first-child) a::before {
+
+    content: "✦";
+
+    font-size: 8px;
+
+    color: #d6ad60;
+
+    margin-right: 9px;
+
+}
+
+.royal-home .home-footer .footer-main a:hover {
+
+    color: var(--champagne);
+
+}
+
+.royal-home .home-footer
+.footer-main > div:not(:first-child) a:hover {
+
+    transform: translateX(6px);
+
+}
+
+.royal-home .home-footer-signature {
+
+    background:
+        rgba(255,255,255,.025);
+
+    padding: 20px;
+
+    border:
+        1px solid rgba(214,173,96,.2);
+
+    border-radius: 12px;
+
+    transition:
+        border-color .35s,
+        box-shadow .35s,
+        transform .35s;
+
+}
+
+.royal-home .home-footer-signature:hover {
+
+    transform: translateY(-4px);
+
+    border-color: #d6ad60;
+
+    box-shadow:
+        0 0 25px rgba(214,173,96,.12);
+
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.royal-home a:focus-visible,
+.royal-home button:focus-visible,
+.royal-home summary:focus-visible {
+
+    outline: 2px solid #d6ad60;
+
+    outline-offset: 4px;
+
+}
+
+
+/* =========================================
+   MOUSE RESPONSIVE IMAGE ZOOM
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .royal-home .hero:hover .home-hero-image {
+
+        transform:
+            translate(var(--px), var(--py))
+            scale(1.08);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .royal-home .home-navbar {
+
+        justify-content: center;
+
+    }
+
+    .royal-home .home-nav {
+
+        order: 3;
+
+        width: 100%;
+
+        flex-wrap: wrap;
+
+    }
+
+    .royal-home .home-actions {
+
+        margin-left: auto;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .royal-home .home-navbar {
+
+        position: relative;
+
+        padding: 14px 4%;
+
+    }
+
+    .royal-home .home-navbar .home-nav {
+
+        position: static;
+
+        display: flex;
+
+        flex-direction: row;
+
+        padding: 8px;
+
+        gap: 3px;
+
+        border-radius: 15px;
+
+    }
+
+    .royal-home .home-nav a {
+
+        padding: 9px 10px;
+
+        font-size: 12px;
+
+    }
+
+    .royal-home .home-actions {
+
+        margin: 0;
+
+        justify-content: center;
+
+    }
+
+    .royal-home .hero-overlay {
+
+        background: rgba(9,17,31,.80);
+
+    }
+
+    .royal-home .hero {
+
+        min-height: 650px;
+
+        padding-bottom: 100px;
+
+    }
+
+    .royal-home .home-scroll {
+
+        bottom: 44px;
+
+    }
+
+    .royal-home .home-ornament {
+
+        font-size: 65px;
+
+    }
+
+    .royal-home .home-account-links {
+
+        right: 0;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .royal-home .hero h1 {
+
+        font-size: 46px;
+
+    }
+
+    .royal-home .home-logo {
+
+        font-size: 19px;
+
+    }
+
+    .royal-home .hero-features > div {
+
+        padding-left: 9px;
+
+    }
+
+    .royal-home .home-footer .footer-main {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .royal-home *,
+    .royal-home *::before,
+    .royal-home *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+    .royal-home .hero:hover .home-hero-image,
+    .royal-home .promise-card:hover,
+    .royal-home .food-card:hover,
+    .royal-home .restaurant-card:hover,
+    .royal-home .hero-buttons a:hover {
+
+        transform: none !important;
+
+    }
+
+}

@@ -1,0 +1,2156 @@
+
+/* =========================================
+   ROYAL FEAST - MY ORDERS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+
+    --background: #101721;
+
+    --card: #192532;
+
+    --gold: #e8cc8b;
+
+    --gold-dark: #c49b4c;
+
+    --text: #f1f5f9;
+
+    --muted: #9eacbf;
+
+    --border: rgba(232, 204, 139, 0.15);
+
+    --green: #8ed6ad;
+
+    --red: #efa0ad;
+
+    --gold-gradient:
+        linear-gradient(
+            120deg,
+            #f6e2ac,
+            #d5b36b,
+            #c49b4c
+        );
+}
+
+
+/* RESET */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    background:
+
+        radial-gradient(
+            circle at top left,
+            #202c39,
+            transparent 45%
+        ),
+
+        linear-gradient(
+            135deg,
+            #141e29,
+            #0e151e
+        );
+}
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+}
+
+button, a {
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+
+    outline: 2px solid var(--gold);
+
+    outline-offset: 5px;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 25px 6%;
+
+    background: rgba(13, 20, 30, 0.96);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold);
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.back-link {
+
+    padding: 13px 22px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    color: var(--gold);
+
+    font-size: 13px;
+
+    transition: 0.3s ease;
+}
+
+.back-link:hover {
+
+    border-color: var(--gold);
+
+    background: rgba(232, 204, 139, 0.08);
+
+    box-shadow: 0 0 20px rgba(232, 204, 139, 0.1);
+}
+
+
+/* MAIN CONTAINER */
+
+.orders-container {
+
+    width: 88%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    padding: 55px 0 80px;
+
+    min-height: 75vh;
+}
+
+
+/* PAGE HEADING */
+
+.page-heading {
+
+    margin-bottom: 38px;
+
+    animation: fadeUp 0.6s ease both;
+}
+
+.eyebrow {
+
+    display: block;
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.page-heading h1 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(48px, 6vw, 76px);
+
+    color: var(--gold);
+
+    font-weight: 600;
+
+    margin: 8px 0;
+}
+
+.page-heading p {
+
+    font-size: 14px;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+}
+
+
+/* STATISTICS */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 35px;
+}
+
+.stat-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    background: linear-gradient(
+        145deg,
+        #1c2937,
+        #151f2c
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    transition: 0.35s ease;
+}
+
+.stat-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--gold-dark);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.stat-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: rgba(232, 204, 139, 0.08);
+
+    color: var(--gold);
+
+    font-size: 24px;
+}
+
+.stat-card div span {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.stat-card strong {
+
+    display: block;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold);
+
+    font-size: 38px;
+
+    line-height: 1.3;
+}
+
+
+/* FILTER BAR */
+
+.filter-bar {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 35px;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-link {
+
+    padding: 12px 23px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    color: var(--muted);
+
+    background: #182330;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+}
+
+.filter-link:hover {
+
+    border-color: var(--gold);
+
+    color: var(--gold);
+
+    transform: translateY(-2px);
+}
+
+.filter-link.selected {
+
+    background: var(--gold-gradient);
+
+    color: #111820;
+
+    border-color: transparent;
+
+    box-shadow: 0 5px 20px rgba(232, 204, 139, 0.12);
+}
+
+
+/* ORDERS HEADING */
+
+.orders-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 24px;
+}
+
+.orders-heading h2 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold);
+
+    font-size: 32px;
+}
+
+.orders-heading span {
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* ORDERS GRID */
+
+.orders-list {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 24px;
+}
+
+
+/* ORDER CARD */
+
+.order-card {
+
+    min-width: 0;
+
+    background: linear-gradient(
+        145deg,
+        #1b2836,
+        #151f2b
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    padding: 26px;
+
+    transition: 0.35s ease;
+
+    animation: fadeUp 0.65s ease both;
+}
+
+.order-card:hover {
+
+    border-color: rgba(232, 204, 139, 0.5);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+
+    transform: translateY(-4px);
+}
+
+
+/* ORDER HEADER */
+
+.order-header {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.order-identity h2 {
+
+    color: var(--gold);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 34px;
+
+    margin: 6px 0;
+}
+
+.restaurant-name {
+
+    font-size: 13px;
+
+    color: var(--text);
+
+    margin-bottom: 7px;
+
+    overflow-wrap: anywhere;
+}
+
+.order-date {
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+/* STATUS BADGES */
+
+.status-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 9px 12px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    border-radius: 30px;
+
+    border: 1px solid currentColor;
+}
+
+.status-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+.status-badge.pending {
+
+    color: #e8cc8b;
+
+    background: rgba(232, 204, 139, 0.07);
+}
+
+.status-badge.preparing {
+
+    color: #f1b775;
+
+    background: rgba(241, 183, 117, 0.07);
+}
+
+.status-badge.dispatch {
+
+    color: #91c5fa;
+
+    background: rgba(145, 197, 250, 0.07);
+}
+
+.status-badge.delivered {
+
+    color: var(--green);
+
+    background: rgba(142, 214, 173, 0.07);
+}
+
+.status-badge.cancelled {
+
+    color: var(--red);
+
+    background: rgba(239, 160, 173, 0.07);
+}
+
+.pending .status-dot,
+.preparing .status-dot,
+.dispatch .status-dot {
+
+    animation: pulse 1.8s infinite;
+}
+
+
+/* FOOD ITEMS */
+
+.order-items {
+
+    padding: 8px 0;
+}
+
+.food-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.food-item:last-child {
+
+    border-bottom: none;
+}
+
+.food-image,
+.food-placeholder {
+
+    width: 78px;
+
+    height: 78px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    border: 1px solid var(--border);
+
+    object-fit: cover;
+
+    transition: 0.35s ease;
+}
+
+.food-image:hover {
+
+    transform: scale(1.07);
+
+    box-shadow: 0 0 18px rgba(232, 204, 139, 0.2);
+}
+
+.food-placeholder {
+
+    display: grid;
+
+    place-items: center;
+
+    background: #222e3b;
+
+    color: var(--gold);
+
+    font-size: 28px;
+}
+
+.food-info {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.food-info h3 {
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+
+    margin-bottom: 6px;
+}
+
+.food-info p {
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.item-price {
+
+    color: var(--gold);
+
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+
+/* ORDER SUMMARY */
+
+.order-summary {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.summary-info span,
+.summary-total span {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-bottom: 6px;
+}
+
+.summary-info strong {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+.summary-info small {
+
+    display: block;
+
+    color: var(--muted);
+
+    margin-top: 5px;
+
+    font-size: 11px;
+}
+
+.summary-total {
+
+    text-align: right;
+}
+
+.summary-total strong {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold);
+
+    font-size: 34px;
+
+    white-space: nowrap;
+}
+
+
+/* GOLD BUTTON */
+
+.order-actions {
+
+    display: flex;
+
+    gap: 12px;
+}
+
+.gold-button {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    padding: 15px 20px;
+
+    border-radius: 9px;
+
+    text-align: center;
+
+    background: var(--gold-gradient);
+
+    color: #111820;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    overflow: hidden;
+
+    transition: 0.35s ease;
+}
+
+.gold-button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 60%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.6s ease;
+}
+
+.gold-button:hover::before {
+
+    left: 140%;
+}
+
+.gold-button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 25px rgba(232, 204, 139, 0.2);
+}
+
+
+/* EMPTY ORDER PAGE */
+
+.empty-orders {
+
+    padding: 70px 25px;
+
+    text-align: center;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+}
+
+.empty-icon {
+
+    width: 100px;
+
+    height: 100px;
+
+    margin: 0 auto 25px;
+
+    display: grid;
+
+    place-items: center;
+
+    color: var(--gold);
+
+    border: 1px solid var(--gold-dark);
+
+    border-radius: 50%;
+
+    font-size: 48px;
+
+    box-shadow: 0 0 35px rgba(232, 204, 139, 0.08);
+}
+
+.empty-orders h2 {
+
+    color: var(--gold);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 45px;
+
+    margin: 15px 0;
+}
+
+.empty-orders p {
+
+    color: var(--muted);
+
+    max-width: 480px;
+
+    margin: 0 auto 28px;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+}
+
+.empty-orders .gold-button {
+
+    max-width: 280px;
+
+    margin: 0 auto;
+}
+
+
+/* FOOTER */
+
+.footer {
+
+    padding: 40px 20px;
+
+    text-align: center;
+
+    background: #0d141e;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer h3 {
+
+    color: var(--gold);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 28px;
+
+    letter-spacing: 3px;
+}
+
+.footer p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin: 12px 0;
+}
+
+.footer span {
+
+    color: var(--gold);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%, 100% {
+
+        box-shadow: 0 0 0 0 currentColor;
+    }
+
+    50% {
+
+        box-shadow: 0 0 8px 1px currentColor;
+    }
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .orders-list {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        padding: 18px 5%;
+
+        gap: 10px;
+    }
+
+    .brand {
+
+        font-size: 22px;
+
+        letter-spacing: 1px;
+    }
+
+    .back-link {
+
+        padding: 10px 12px;
+
+        font-size: 10px;
+    }
+
+    .orders-container {
+
+        width: 92%;
+
+        padding-top: 35px;
+    }
+
+    .stats-grid {
+
+        gap: 10px;
+    }
+
+    .stat-card {
+
+        padding: 14px;
+
+        gap: 10px;
+    }
+
+    .stat-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        font-size: 18px;
+    }
+
+    .stat-card div span {
+
+        font-size: 10px;
+    }
+
+    .stat-card strong {
+
+        font-size: 28px;
+    }
+
+    .filter-bar {
+
+        gap: 8px;
+    }
+
+    .filter-link {
+
+        font-size: 11px;
+
+        padding: 10px 13px;
+    }
+
+    .order-card {
+
+        padding: 18px;
+    }
+
+    .food-image,
+    .food-placeholder {
+
+        width: 60px;
+
+        height: 60px;
+    }
+
+    .food-item {
+
+        gap: 10px;
+    }
+
+    .food-info h3 {
+
+        font-size: 12px;
+    }
+
+    .item-price {
+
+        font-size: 12px;
+    }
+
+    .summary-total strong {
+
+        font-size: 27px;
+    }
+
+    .orders-heading h2 {
+
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
+
+
+/* ===================================
+   ORDER CANCELLATION BUTTON
+=================================== */
+
+.cancel-order-link {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 12px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ed9191;
+    border: 1px solid rgba(237, 145, 145, 0.45);
+    border-radius: 8px;
+    background: rgba(237, 145, 145, 0.04);
+    transition: all 0.3s ease;
+}
+
+.cancel-order-link:hover {
+    color: #ffffff;
+    background: #a93f47;
+    border-color: #ed9191;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(169, 63, 71, 0.2);
+}
+
+.cancel-order-link:focus-visible {
+    outline: 2px solid #e8cb88;
+    outline-offset: 4px;
+}
+
+
+/* SUCCESS MESSAGE */
+
+.order-alert-success {
+    padding: 18px 22px;
+    margin: 20px 0;
+    border: 1px solid rgba(130, 211, 170, 0.35);
+    border-radius: 10px;
+    background: rgba(130, 211, 170, 0.07);
+    color: #9cddba;
+    font-size: 14px;
+}
+
+
+/* ERROR MESSAGE */
+
+.order-alert-error {
+    padding: 18px 22px;
+    margin: 20px 0;
+    border: 1px solid rgba(237, 145, 145, 0.35);
+    border-radius: 10px;
+    background: rgba(237, 145, 145, 0.07);
+    color: #ed9191;
+    font-size: 14px;
+}
+
+/* ==========================================
+   ROYAL FEAST - ORDER AGAIN BUTTON
+========================================== */
+
+.reorder-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    padding: 15px 20px;
+
+    border: 1px solid
+        rgba(232, 203, 137, 0.45);
+
+    border-radius: 9px;
+
+    background:
+        rgba(232, 203, 137, 0.035);
+
+    color: #e8cb89;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.reorder-button:hover {
+
+    background: linear-gradient(
+        120deg,
+        #f5e0a8,
+        #c39b4d
+    );
+
+    color: #101923;
+
+    border-color: #e8cb89;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 25px
+        rgba(232, 203, 137, 0.15);
+}
+
+.reorder-button:active {
+
+    transform: translateY(0);
+}
+
+.reorder-button:focus-visible {
+
+    outline: 2px solid #e8cb89;
+
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   ROYAL FEAST - RATINGS AND REVIEWS BUTTON
+========================================== */
+
+.rate-order-button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 50px;
+
+    margin-top: 12px;
+    padding: 14px 20px;
+
+    box-sizing: border-box;
+
+    background: rgba(212, 175, 103, 0.05);
+
+    border: 1px solid rgba(212, 175, 103, 0.40);
+
+    border-radius: 9px;
+
+    color: #f3d99b;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+/* ROYAL GOLD HOVER EFFECT */
+
+.rate-order-button:hover {
+
+    background: linear-gradient(
+        135deg,
+        #f3d99b,
+        #c49a45
+    );
+
+    color: #101923;
+
+    border-color: #d4af67;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 20px
+        rgba(212, 175, 103, 0.20);
+}
+
+
+/* CLICK ANIMATION */
+
+.rate-order-button:active {
+
+    transform: scale(0.98);
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.rate-order-button:focus-visible {
+
+    outline: 2px solid #f3d99b;
+
+    outline-offset: 4px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+    .rate-order-button {
+
+        font-size: 13px;
+
+        min-height: 46px;
+
+        padding: 12px 15px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rate-order-button {
+
+        transition: none;
+    }
+
+    .rate-order-button:hover,
+    .rate-order-button:active {
+
+        transform: none;
+    }
+}
+
+/* ==========================================
+   ROYAL FEAST - MY ORDERS ENHANCEMENT
+=========================================== */
+
+.rf-orders-page {
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+    --rf-px: 0px;
+    --rf-py: 0px;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(232,204,139,.07),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0c1424,
+            #172538,
+            #0d1521
+        );
+
+}
+
+.rf-orders-page .orders-container {
+
+    width: 90%;
+    max-width: 1450px;
+    padding-top: 35px;
+
+}
+
+
+/* ==========================================
+   CINEMATIC ORDER HISTORY BANNER
+=========================================== */
+
+.rf-orders-page .rf-orders-banner {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 370px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: #101923;
+
+    border: 1px solid rgba(232,204,139,.25);
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.25);
+
+}
+
+.rf-order-banner-image {
+
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+
+    background-image:
+        url("../images/orders-banner.jpg");
+
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+
+    filter: brightness(.85);
+
+    transition:
+        transform .9s cubic-bezier(.2,.7,.2,1),
+        filter .9s ease;
+
+    pointer-events: none;
+
+}
+
+.rf-order-banner-overlay {
+
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,14,25,.88),
+            rgba(8,14,25,.50),
+            rgba(8,14,25,.88)
+        );
+
+    pointer-events: none;
+
+}
+
+.rf-order-banner-light {
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(243,221,160,var(--rf-opacity)),
+            transparent 280px
+        );
+
+    pointer-events: none;
+
+}
+
+.rf-orders-banner::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid rgba(232,204,139,.18);
+    border-radius: 15px;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   BANNER CONTENT
+=========================================== */
+
+.rf-orders-page .rf-orders-banner h1 {
+
+    color: #ffffff;
+
+    font-size: clamp(46px,6vw,80px);
+
+    font-weight: 600;
+
+    margin: 15px 0;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,.6);
+
+}
+
+.rf-orders-banner h1 span {
+
+    color: #f3dda0;
+
+}
+
+.rf-orders-page .rf-orders-banner p {
+
+    max-width: 650px;
+
+    color: #dce2eb;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+}
+
+.rf-order-hero-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 18px;
+
+    border: 1px solid rgba(232,204,139,.4);
+    border-radius: 50%;
+
+    background: rgba(232,204,139,.08);
+
+    color: #f3dda0;
+    font-size: 36px;
+
+    box-shadow:
+        0 0 30px rgba(232,204,139,.15);
+
+    transition: transform .4s ease;
+
+}
+
+.rf-order-hero-icon:hover {
+
+    transform:
+        scale(1.1)
+        rotate(-8deg);
+
+}
+
+.rf-order-banner-divider {
+
+    color: #e8cc8b;
+    font-size: 23px;
+    letter-spacing: 4px;
+
+    margin: 24px 0;
+
+}
+
+.rf-order-banner-button {
+
+    display: inline-block;
+
+    padding: 12px 24px;
+
+    border: 1px solid #d4af67;
+    border-radius: 8px;
+
+    color: #f3dda0;
+
+    background: rgba(255,255,255,.035);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+.rf-order-banner-button:hover {
+
+    background: #d4af67;
+    color: #101923;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(232,204,139,.3);
+
+}
+
+
+/* ==========================================
+   FLOATING GOLDEN PARTICLES
+=========================================== */
+
+.rf-order-particle {
+
+    position: absolute;
+
+    color: rgba(243,221,160,.75);
+
+    pointer-events: none;
+
+    animation:
+        rfOrderFloat 6s ease-in-out infinite;
+
+}
+
+.rf-particle-left {
+
+    left: 12%;
+    top: 25%;
+
+    font-size: 28px;
+
+}
+
+.rf-particle-right {
+
+    right: 12%;
+    bottom: 25%;
+
+    font-size: 34px;
+
+    animation-delay: -3s;
+
+}
+
+@keyframes rfOrderFloat {
+
+    0%,100% {
+
+        transform: translateY(0) rotate(0);
+        opacity: .5;
+
+    }
+
+    50% {
+
+        transform: translateY(-14px) rotate(10deg);
+        opacity: 1;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOUSE RESPONSIVE BACKGROUND
+=========================================== */
+
+@media (hover: hover)
+    and (pointer: fine)
+    and (prefers-reduced-motion: no-preference) {
+
+    .rf-orders-banner:hover .rf-order-banner-image {
+
+        transform:
+            translate(
+                var(--rf-px),
+                var(--rf-py)
+            )
+            scale(1.10);
+
+        filter: brightness(.95);
+
+    }
+
+}
+
+
+/* ==========================================
+   ORDER STATISTICS CARDS
+=========================================== */
+
+.rf-orders-page .stat-card {
+
+    position: relative;
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(232,204,139,var(--rf-opacity)),
+            transparent 200px
+        ),
+        linear-gradient(
+            145deg,
+            #223247,
+            #142033
+        );
+
+    border: 1px solid rgba(232,204,139,.22);
+    border-radius: 17px;
+
+    box-shadow:
+        0 10px 28px rgba(0,0,0,.15);
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-orders-page .stat-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: #e8cc8b;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.25),
+        0 0 20px rgba(232,204,139,.12);
+
+}
+
+.rf-orders-page .stat-icon {
+
+    border: 1px solid rgba(232,204,139,.2);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-orders-page .stat-card:hover .stat-icon {
+
+    transform:
+        scale(1.1)
+        rotate(-7deg);
+
+    box-shadow:
+        0 0 20px rgba(232,204,139,.2);
+
+}
+
+
+/* Delivered statistic */
+
+.rf-orders-page .stat-card:nth-child(3) .stat-icon {
+
+    color: #8ed6ad;
+
+    background: rgba(142,214,173,.08);
+
+    border-color: rgba(142,214,173,.22);
+
+}
+
+
+/* Cancelled statistic */
+
+.rf-orders-page .stat-card:nth-child(4) .stat-icon {
+
+    color: #efa0ad;
+
+    background: rgba(239,160,173,.08);
+
+    border-color: rgba(239,160,173,.22);
+
+}
+
+
+/* ==========================================
+   PREMIUM ORDER FILTERS
+=========================================== */
+
+.rf-orders-page .filter-bar {
+
+    justify-content: center;
+
+    padding: 18px;
+
+    background: rgba(255,255,255,.025);
+
+    border: 1px solid rgba(232,204,139,.15);
+    border-radius: 18px;
+
+}
+
+.rf-orders-page .filter-link {
+
+    border-radius: 35px;
+
+    padding: 13px 26px;
+
+    transition:
+        background .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-orders-page .filter-link:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 20px rgba(232,204,139,.15);
+
+}
+
+.rf-orders-page .filter-link.selected {
+
+    box-shadow:
+        0 5px 25px rgba(232,204,139,.2);
+
+}
+
+
+/* ==========================================
+   PREMIUM ORDER CARDS
+=========================================== */
+
+.rf-orders-page .order-card {
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(232,204,139,var(--rf-opacity)),
+            transparent 280px
+        ),
+        linear-gradient(
+            145deg,
+            #223043,
+            #142033
+        );
+
+    border: 1px solid rgba(232,204,139,.18);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.18);
+
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease,
+        transform .35s ease;
+
+}
+
+.rf-orders-page .order-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: rgba(232,204,139,.6);
+
+    box-shadow:
+        0 22px 45px rgba(0,0,0,.3),
+        0 0 25px rgba(232,204,139,.09);
+
+}
+
+.rf-orders-page .order-header {
+
+    border-bottom:
+        1px solid rgba(232,204,139,.20);
+
+}
+
+.rf-orders-page .order-identity h2 {
+
+    color: #f3dda0;
+
+    letter-spacing: 1px;
+
+}
+
+.rf-orders-page .food-image {
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease;
+
+}
+
+.rf-orders-page .food-item:hover .food-image {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 20px rgba(232,204,139,.12);
+
+}
+
+.rf-orders-page .food-item {
+
+    transition: background .35s ease;
+
+}
+
+.rf-orders-page .food-item:hover {
+
+    background: rgba(232,204,139,.025);
+
+}
+
+
+/* ==========================================
+   ACTIVE ORDER STATUS ANIMATION
+=========================================== */
+
+.rf-orders-page .status-badge:is(
+    .pending,
+    .preparing,
+    .dispatch
+) .status-dot {
+
+    animation:
+        rfOrderStatusPulse 2s ease-in-out infinite;
+
+}
+
+@keyframes rfOrderStatusPulse {
+
+    0%,100% {
+
+        box-shadow: 0 0 0 0 currentColor;
+
+    }
+
+    50% {
+
+        box-shadow: 0 0 8px 1px currentColor;
+
+    }
+
+}
+
+
+/* ==========================================
+   COUPON SAVINGS DESIGN
+=========================================== */
+
+.rf-orders-page .rf-history-coupon {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(142,214,173,.065),
+            rgba(232,204,139,.035)
+        );
+
+    border: 1px dashed rgba(232,204,139,.35);
+    border-radius: 12px;
+
+}
+
+.rf-orders-page .rf-history-coupon-code {
+
+    color: #f3dda0;
+
+    letter-spacing: 1px;
+
+}
+
+.rf-orders-page .rf-history-savings {
+
+    color: #8ed6ad;
+
+}
+
+
+/* ==========================================
+   ORDER ACTION BUTTONS
+=========================================== */
+
+.rf-orders-page .order-actions {
+
+    flex-wrap: wrap;
+
+}
+
+.rf-orders-page .order-actions > a {
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+
+}
+
+.rf-orders-page .order-actions > a:hover {
+
+    transform: translateY(-3px);
+
+}
+
+.rf-orders-page .cancel-order-link:hover {
+
+    box-shadow:
+        0 0 18px rgba(239,160,173,.15);
+
+}
+
+
+/* ==========================================
+   EMPTY ORDER HISTORY
+=========================================== */
+
+.rf-orders-page .empty-orders {
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(232,204,139,var(--rf-opacity)),
+            transparent 260px
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(232,204,139,.018) 0 1px,
+            transparent 1px 30px
+        ),
+        linear-gradient(
+            145deg,
+            #1c2b40,
+            #101b2d
+        );
+
+    border: 1px solid rgba(232,204,139,.22);
+    border-radius: 22px;
+
+}
+
+.rf-orders-page .empty-icon {
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-orders-page .empty-icon:hover {
+
+    transform: scale(1.1);
+
+    box-shadow:
+        0 0 25px rgba(232,204,139,.25);
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+=========================================== */
+
+@media (max-width: 768px) {
+
+    .rf-orders-page .orders-container {
+
+        width: 94%;
+
+        padding-top: 22px;
+
+    }
+
+    .rf-orders-page .rf-orders-banner {
+
+        min-height: 320px;
+
+        padding: 40px 20px;
+
+    }
+
+    .rf-orders-page .stats-grid {
+
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+
+    }
+
+    .rf-orders-page .orders-list {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .rf-orders-page .stat-card {
+
+        padding: 18px;
+
+        gap: 10px;
+
+    }
+
+    .rf-orders-page .filter-bar {
+
+        padding: 12px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .rf-orders-page .rf-orders-banner h1 {
+
+        font-size: 43px;
+
+    }
+
+    .rf-orders-page .rf-orders-banner p {
+
+        font-size: 12px;
+
+    }
+
+    .rf-orders-page .stats-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .rf-order-particle {
+
+        font-size: 17px;
+
+    }
+
+    .rf-orders-page .filter-link {
+
+        flex: 1;
+
+        text-align: center;
+
+        padding: 12px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+=========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rf-orders-page *,
+    .rf-orders-page *::before,
+    .rf-orders-page *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+    .rf-orders-page .order-card:hover,
+    .rf-orders-page .stat-card:hover,
+    .rf-orders-page .food-image,
+    .rf-orders-banner:hover .rf-order-banner-image {
+
+        transform: none !important;
+
+    }
+
+}

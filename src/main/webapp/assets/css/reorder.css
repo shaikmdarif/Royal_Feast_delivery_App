@@ -1,0 +1,1101 @@
+/* ==========================================
+   ROYAL FEAST - REORDER MANAGEMENT
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+/* ==========================================
+   GLOBAL VARIABLES
+========================================== */
+
+:root {
+
+    --navy-dark: #0e1620;
+    --navy-light: #192633;
+    --card-bg: #17232f;
+
+    --gold: #e8cb89;
+    --gold-dark: #bd9647;
+    --gold-light: #f7e4ae;
+
+    --white: #f1f5f9;
+    --muted: #a5b3c3;
+
+    --green: #9bd8bf;
+    --red: #efa0a6;
+
+    --border: rgba(255, 255, 255, 0.09);
+
+    --gold-border: rgba(232, 203, 137, 0.25);
+
+    --gold-gradient: linear-gradient(
+        120deg,
+        #f5e0a8,
+        #c39b4d
+    );
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: "Poppins", sans-serif;
+
+    color: var(--white);
+
+    background:
+
+        radial-gradient(
+            circle at top left,
+            #202e3c,
+            transparent 45%
+        ),
+
+        linear-gradient(
+            135deg,
+            #121d28,
+            #0e1620
+        );
+}
+
+a {
+
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+
+    font: inherit;
+}
+
+button,
+a,
+input {
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+
+    background: #101923;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: linear-gradient(
+        var(--gold-light),
+        var(--gold-dark)
+    );
+
+    border-radius: 20px;
+}
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.navbar {
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px 6%;
+
+    background: rgba(14, 22, 32, 0.96);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    color: var(--gold);
+}
+
+.back-link {
+
+    padding: 13px 22px;
+
+    color: var(--gold);
+
+    font-size: 13px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    transition: 0.3s ease;
+}
+
+.back-link:hover {
+
+    background: rgba(232, 203, 137, 0.07);
+
+    border-color: var(--gold);
+
+    box-shadow: 0 0 20px
+        rgba(232, 203, 137, 0.08);
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.reorder-container {
+
+    width: 88%;
+
+    max-width: 1400px;
+
+    margin: 55px auto 80px;
+
+    animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.page-heading {
+
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+
+    display: inline-block;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    color: var(--gold);
+
+    margin-bottom: 15px;
+}
+
+.page-heading h1 {
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    color: var(--gold);
+
+    font-size: clamp(48px, 6vw, 76px);
+
+    font-weight: 600;
+
+    line-height: 1.1;
+
+    margin-bottom: 16px;
+}
+
+.page-heading p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.reorder-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.65fr)
+        minmax(0, 1fr);
+
+    gap: 30px;
+
+    align-items: start;
+}
+
+.reorder-main {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+
+/* ==========================================
+   ROYAL CARDS
+========================================== */
+
+.royal-card {
+
+    padding: 30px;
+
+    background: linear-gradient(
+        145deg,
+        #1b2836,
+        #15202b
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    box-shadow: 0 12px 35px
+        rgba(0, 0, 0, 0.13);
+
+    transition:
+
+        border-color 0.3s ease,
+
+        box-shadow 0.3s ease;
+}
+
+.royal-card:hover {
+
+    border-color: var(--gold-border);
+}
+
+.royal-card h2 {
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    color: var(--gold);
+
+    font-size: 36px;
+
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+.order-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 15px;
+}
+
+.restaurant-name {
+
+    font-size: 14px;
+
+    color: var(--muted);
+}
+
+.delivered-badge {
+
+    padding: 8px 14px;
+
+    background: rgba(155, 216, 191, 0.08);
+
+    color: var(--green);
+
+    border: 1px solid
+        rgba(155, 216, 191, 0.35);
+
+    border-radius: 40px;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.card-divider {
+
+    height: 1px;
+
+    background: var(--border);
+
+    margin: 24px 0;
+}
+
+.section-title {
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    color: var(--gold);
+
+    font-size: 27px;
+
+    margin-bottom: 22px;
+}
+
+
+/* ==========================================
+   FOOD CARDS
+========================================== */
+
+.food-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.food-card:last-child {
+
+    border-bottom: none;
+}
+
+.food-image {
+
+    width: 110px;
+    height: 110px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 13px;
+
+    border: 1px solid var(--gold-border);
+
+    transition: transform 0.35s ease;
+}
+
+.food-card:hover .food-image {
+
+    transform: scale(1.04);
+}
+
+.food-placeholder {
+
+    width: 110px;
+    height: 110px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    font-size: 35px;
+
+    color: var(--gold);
+
+    background: #111c27;
+
+    border-radius: 13px;
+}
+
+.food-info {
+
+    flex: 1;
+    min-width: 0;
+}
+
+.food-eyebrow {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: var(--gold);
+}
+
+.food-info h3 {
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    font-size: 27px;
+
+    font-weight: 600;
+
+    color: var(--gold-light);
+
+    margin: 6px 0;
+}
+
+.food-info p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+.available-badge,
+.unavailable-badge {
+
+    display: inline-block;
+
+    font-size: 11px;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+}
+
+.available-badge {
+
+    color: var(--green);
+
+    background: rgba(155, 216, 191, 0.08);
+}
+
+.unavailable-badge {
+
+    color: var(--red);
+
+    background: rgba(239, 160, 166, 0.08);
+}
+
+
+/* ==========================================
+   FOOD PRICE
+========================================== */
+
+.food-pricing {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 5px;
+
+    text-align: right;
+}
+
+.food-pricing strong {
+
+    color: var(--gold);
+
+    font-size: 21px;
+}
+
+.food-pricing small {
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.food-pricing del {
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.price-changed {
+
+    color: var(--gold);
+
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   NOTIFICATION MESSAGES
+========================================== */
+
+.notice {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 20px 24px;
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+}
+
+.notice-icon {
+
+    font-size: 24px;
+
+    flex-shrink: 0;
+}
+
+.notice strong {
+
+    display: block;
+
+    font-size: 15px;
+
+    margin-bottom: 6px;
+}
+
+.notice p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.warning-notice {
+
+    color: var(--gold);
+
+    background: rgba(232, 203, 137, 0.06);
+
+    border: 1px solid var(--gold-border);
+
+    border-left: 4px solid var(--gold);
+}
+
+.error-notice {
+
+    color: var(--red);
+
+    background: rgba(239, 160, 166, 0.06);
+
+    border: 1px solid
+        rgba(239, 160, 166, 0.25);
+
+    border-left: 4px solid var(--red);
+}
+
+
+/* ==========================================
+   CART PREFERENCES
+========================================== */
+
+.cart-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 20px;
+
+    margin-top: 16px;
+
+    background: #121d28;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.cart-option:hover {
+
+    border-color: var(--gold-border);
+}
+
+.cart-option:has(input:checked) {
+
+    background: rgba(232, 203, 137, 0.06);
+
+    border-color: var(--gold);
+
+    box-shadow: 0 0 20px
+        rgba(232, 203, 137, 0.05);
+}
+
+.cart-option input {
+
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--gold);
+
+    flex-shrink: 0;
+}
+
+.option-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.option-content strong {
+
+    font-size: 14px;
+}
+
+.option-content small {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   ORDER SUMMARY
+========================================== */
+
+.summary-card {
+
+    position: sticky;
+
+    top: 120px;
+}
+
+.summary-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px 0;
+
+    font-size: 13px;
+}
+
+.summary-row span {
+
+    color: var(--muted);
+}
+
+.summary-row strong {
+
+    font-size: 13px;
+
+    text-align: right;
+}
+
+.summary-total {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 25px 0;
+
+    margin-top: 20px;
+
+    border-top: 1px dashed var(--gold-border);
+}
+
+.summary-total span {
+
+    font-size: 15px;
+
+    font-weight: 500;
+}
+
+.summary-total strong {
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    font-size: 34px;
+
+    color: var(--gold);
+}
+
+
+/* ==========================================
+   ROYAL NOTE
+========================================== */
+
+.royal-note {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 18px;
+
+    margin-bottom: 25px;
+
+    background: rgba(232, 203, 137, 0.035);
+
+    border: 1px solid var(--gold-border);
+
+    border-radius: 12px;
+}
+
+.royal-note span {
+
+    font-size: 28px;
+
+    color: var(--gold);
+}
+
+.royal-note p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   GOLD BUTTON
+========================================== */
+
+.gold-button {
+
+    width: 100%;
+
+    display: block;
+
+    text-align: center;
+
+    padding: 17px 20px;
+
+    background: var(--gold-gradient);
+
+    color: #101923;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.gold-button:hover:not(:disabled) {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 30px
+        rgba(232, 203, 137, 0.22);
+}
+
+.gold-button:active:not(:disabled) {
+
+    transform: translateY(0);
+}
+
+.disabled-button {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   OUTLINE BUTTON
+========================================== */
+
+.outline-button {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 14px;
+
+    padding: 15px 20px;
+
+    text-align: center;
+
+    color: var(--gold);
+
+    font-size: 13px;
+
+    border: 1px solid var(--gold-border);
+
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+.outline-button:hover {
+
+    border-color: var(--gold);
+
+    background: rgba(232, 203, 137, 0.05);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+
+    outline: 2px solid var(--gold);
+
+    outline-offset: 4px;
+}
+
+.secure-note {
+
+    text-align: center;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: var(--gold);
+
+    margin-top: 25px;
+
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.royal-footer {
+
+    padding: 40px 20px;
+
+    text-align: center;
+
+    background: #0e1620;
+
+    border-top: 1px solid var(--border);
+}
+
+.royal-footer h3 {
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    font-size: 29px;
+
+    letter-spacing: 4px;
+
+    color: var(--gold);
+
+    margin-bottom: 12px;
+}
+
+.royal-footer p {
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   RESPONSIVE TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .reorder-layout {
+
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+
+        position: static;
+    }
+
+    .reorder-container {
+
+        width: 92%;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        padding: 18px 4%;
+    }
+
+    .brand {
+
+        font-size: 22px;
+
+        letter-spacing: 2px;
+    }
+
+    .back-link {
+
+        padding: 10px 12px;
+
+        font-size: 11px;
+    }
+
+    .reorder-container {
+
+        margin-top: 35px;
+    }
+
+    .page-heading h1 {
+
+        font-size: 45px;
+    }
+
+    .royal-card {
+
+        padding: 20px;
+    }
+
+    .royal-card h2 {
+
+        font-size: 29px;
+    }
+
+    .food-card {
+
+        flex-wrap: wrap;
+
+        gap: 13px;
+    }
+
+    .food-image,
+    .food-placeholder {
+
+        width: 80px;
+        height: 80px;
+    }
+
+    .food-info h3 {
+
+        font-size: 23px;
+    }
+
+    .food-pricing {
+
+        width: 100%;
+
+        padding-left: 93px;
+
+        align-items: flex-start;
+
+        text-align: left;
+    }
+
+    .summary-total strong {
+
+        font-size: 28px;
+    }
+
+    .eyebrow {
+
+        letter-spacing: 2px;
+    }
+
+    .notice {
+
+        padding: 15px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+}

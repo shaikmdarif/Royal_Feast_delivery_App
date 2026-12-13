@@ -1,0 +1,59 @@
+# Apache Tomcat installation
+/apache-tomcat-*/
+
+# Compiled Java files
+/build/
+/target/
+/bin/
+/out/
+*.class
+*.war
+
+# Eclipse workspace files
+.metadata/
+.recommenders/
+Servers/
+*.launch
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.properties
+db-local.properties
+
+# Database backups
+*.dump
+*.sql.gz
+database/private/
+database/backup/
+
+# Server logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Windows files
+Thumbs.db
+Desktop.ini
+
+# macOS files
+.DS_Store
+
+
+# Database export backups
+/database/seed-backup/
+
+# Temporary password migration utility
+PasswordMigration.java
+
+# Database backups
+/database/seed-backup/
+
+# Temporary development utilities
+PasswordMigration.java
+TestUserDAO.java
+TestRestaurantDAO.java

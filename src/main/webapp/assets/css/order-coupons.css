@@ -1,0 +1,31 @@
+@charset "UTF-8";
+/* Royal Feast - saved coupon details for order history and confirmation */
+.rf-history-coupon {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid rgba(156, 219, 186, .22);
+    border-radius: 10px;
+    background: rgba(156, 219, 186, .05);
+}
+.rf-history-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 13px;
+}
+.rf-history-line span { color: #a7b5c6; }
+.rf-history-line strong { text-align: right; overflow-wrap: anywhere; }
+.rf-history-coupon-code { color: #e8cb89 !important; overflow-wrap: anywhere; }
+.rf-history-discount { color: #9cdbba !important; }
+.rf-history-savings {
+    padding: 10px 12px;
+    margin: 12px 0;
+    border: 1px solid rgba(156, 219, 186, .18);
+    border-radius: 8px;
+    color: #9cdbba;
+    background: rgba(156, 219, 186, .05);
+    font-size: 12px;
+    text-align: center;
+}

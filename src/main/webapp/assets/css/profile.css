@@ -1,0 +1,4076 @@
+@charset "UTF-8";
+
+/* =========================================
+   ROYAL FEAST - CUSTOMER PROFILE
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+:root {
+
+    --background: #101923;
+
+    --surface: #192530;
+
+    --surface-dark: #111b26;
+
+    --gold: #d4af67;
+
+    --gold-light: #f5dfa3;
+
+    --gold-dark: #b28a40;
+
+    --text-primary: #edf2f7;
+
+    --text-secondary: #a3b2c4;
+
+    --border: rgba(255, 255, 255, 0.09);
+
+    --success: #91d5b5;
+
+    --gold-gradient: linear-gradient(
+        110deg,
+        #f5dfa3,
+        #d4af67,
+        #b99248
+    );
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 130px;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+
+    color: var(--text-primary);
+
+    background:
+
+        radial-gradient(
+            ellipse at top left,
+            rgba(78, 102, 125, 0.16),
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(180, 140, 65, 0.06),
+            transparent 40%
+        ),
+
+        var(--background);
+}
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+}
+
+button {
+
+    font-family: inherit;
+}
+
+button, a {
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+
+    outline: 2px solid var(--gold-light);
+
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.navbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 25px 6%;
+
+    background: rgba(13, 21, 31, 0.95);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    color: var(--gold-light);
+
+    transition: 0.3s ease;
+}
+
+.brand:hover {
+
+    color: #fff1c6;
+
+    text-shadow: 0 0 20px rgba(212, 175, 103, 0.35);
+}
+
+.back-link {
+
+    padding: 14px 23px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    color: var(--gold-light);
+
+    transition: 0.3s ease;
+}
+
+.back-link:hover {
+
+    background: rgba(212, 175, 103, 0.08);
+
+    border-color: var(--gold);
+
+    transform: translateX(-3px);
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.profile-container {
+
+    max-width: 1150px;
+
+    width: 90%;
+
+    margin: 55px auto 70px;
+
+    animation: fadeUp 0.7s ease both;
+}
+
+.profile-heading {
+
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+
+    display: block;
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.profile-heading h1 {
+
+    margin: 12px 0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(48px, 6vw, 76px);
+
+    line-height: 1.1;
+
+    font-weight: 600;
+
+    color: var(--gold-light);
+}
+
+.profile-heading p {
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.profile-card {
+
+    position: relative;
+
+    padding: 38px;
+
+    border: 1px solid rgba(212, 175, 103, 0.22);
+
+    border-radius: 24px;
+
+    background: linear-gradient(
+        135deg,
+        #1b2936,
+        #15202c
+    );
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+
+    transition: border-color 0.4s ease;
+}
+
+.profile-card:hover {
+
+    border-color: rgba(212, 175, 103, 0.45);
+}
+
+.profile-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+/* =========================================
+   DYNAMIC AVATAR
+========================================= */
+
+.profile-avatar {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 112px;
+
+    height: 112px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--gold);
+
+    background: linear-gradient(
+        145deg,
+        #39434b,
+        #202c35
+    );
+
+    color: var(--gold-light);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 56px;
+
+    font-weight: 700;
+
+    box-shadow: 0 0 30px rgba(212, 175, 103, 0.09);
+
+    transition: 0.4s ease;
+}
+
+.profile-avatar:hover {
+
+    transform: scale(1.05);
+
+    box-shadow: 0 0 35px rgba(212, 175, 103, 0.2);
+}
+
+.avatar-crown {
+
+    position: absolute;
+
+    right: -3px;
+
+    bottom: -3px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 35px;
+
+    height: 35px;
+
+    border: 3px solid #1b2936;
+
+    border-radius: 50%;
+
+    background: var(--gold-gradient);
+
+    color: #101923;
+
+    font-size: 19px;
+}
+
+
+/* =========================================
+   CUSTOMER IDENTITY
+========================================= */
+
+.profile-identity {
+
+    min-width: 0;
+}
+
+.identity-eyebrow {
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    letter-spacing: 2.5px;
+
+    font-weight: 600;
+}
+
+.profile-identity h2 {
+
+    margin: 7px 0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(30px, 4vw, 42px);
+
+    color: var(--gold-light);
+
+    overflow-wrap: anywhere;
+}
+
+.profile-identity p {
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.account-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 12px;
+
+    padding: 7px 13px;
+
+    border-radius: 30px;
+
+    background: rgba(145, 213, 181, 0.07);
+
+    border: 1px solid rgba(145, 213, 181, 0.2);
+
+    color: var(--success);
+
+    font-size: 11px;
+}
+
+.active-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    box-shadow: 0 0 9px rgba(145, 213, 181, 0.4);
+}
+
+.profile-divider {
+
+    height: 1px;
+
+    margin: 28px 0;
+
+    background: var(--border);
+}
+
+
+/* =========================================
+   PERSONAL INFORMATION
+========================================= */
+
+.information-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.information-field {
+
+    min-width: 0;
+}
+
+.field-label {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.field-value {
+
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 17px 19px;
+
+    border-radius: 11px;
+
+    border: 1px solid rgba(255, 255, 255, 0.04);
+
+    background: var(--surface-dark);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+    transition: 0.3s ease;
+}
+
+.field-value:hover {
+
+    border-color: rgba(212, 175, 103, 0.4);
+
+    box-shadow: 0 0 15px rgba(212, 175, 103, 0.06);
+}
+
+.address-value {
+    display: flex;
+    align-items: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.role-crown {
+
+    color: var(--gold);
+
+    font-size: 20px;
+}
+
+
+/* =========================================
+   PROFILE ACTION BUTTONS
+========================================= */
+
+.profile-actions {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-top: 28px;
+}
+
+.gold-button,
+.outline-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 57px;
+
+    padding: 16px 20px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    transition: 0.35s ease;
+
+    cursor: pointer;
+}
+
+.gold-button {
+
+    border: 1px solid transparent;
+
+    background: var(--gold-gradient);
+
+    color: #111923;
+}
+
+.gold-button:not(:disabled):hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(212, 175, 103, 0.25);
+}
+
+.outline-button {
+
+    border: 1px solid rgba(212, 175, 103, 0.45);
+
+    background: transparent;
+
+    color: var(--gold-light);
+}
+
+.outline-button:not(:disabled):hover {
+
+    background: rgba(212, 175, 103, 0.08);
+
+    transform: translateY(-3px);
+}
+
+button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.75;
+}
+
+
+/* =========================================
+   ACCOUNT MANAGEMENT
+========================================= */
+
+.management-section {
+
+    margin-top: 50px;
+}
+
+.section-heading {
+
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+
+    margin: 10px 0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(30px, 4vw, 40px);
+
+    font-weight: 600;
+
+    color: var(--gold-light);
+}
+
+.section-heading p {
+
+    font-size: 13px;
+
+    color: var(--text-secondary);
+
+    line-height: 1.8;
+}
+
+.management-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.management-card {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    min-height: 125px;
+
+    padding: 24px;
+
+    background: linear-gradient(
+        135deg,
+        #1a2733,
+        #15212c
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 17px;
+
+    transition: 0.35s ease;
+}
+
+a.management-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: rgba(212, 175, 103, 0.6);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.management-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 53px;
+
+    height: 53px;
+
+    border-radius: 13px;
+
+    background: rgba(212, 175, 103, 0.08);
+
+    border: 1px solid rgba(212, 175, 103, 0.1);
+
+    color: var(--gold-light);
+
+    font-size: 28px;
+
+    transition: 0.35s ease;
+}
+
+.management-card:hover .management-icon {
+
+    background: rgba(212, 175, 103, 0.15);
+}
+
+.management-content {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.management-content h3 {
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin-bottom: 6px;
+}
+
+.management-content p {
+
+    font-size: 12px;
+
+    color: var(--text-secondary);
+
+    line-height: 1.8;
+}
+
+.card-arrow {
+
+    color: var(--gold);
+
+    font-size: 23px;
+
+    transition: transform 0.3s ease;
+}
+
+.management-card:hover .card-arrow {
+
+    transform: translateX(5px);
+}
+
+.coming-soon {
+
+    cursor: default;
+}
+
+.soon-label {
+
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   ACCOUNT ACTIVITY
+========================================= */
+
+.activity-card {
+
+    margin-top: 35px;
+
+    padding: 30px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    background: var(--surface);
+}
+
+.activity-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+}
+
+.activity-heading h2 {
+
+    margin-top: 5px;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 32px;
+
+    color: var(--gold-light);
+}
+
+.activity-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 19px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-row:last-child {
+
+    border-bottom: none;
+
+    padding-bottom: 0;
+}
+
+.activity-row span {
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.activity-row strong {
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    text-align: right;
+}
+
+.active-status {
+
+    color: var(--success);
+}
+
+
+/* =========================================
+   ROYAL MESSAGE
+========================================= */
+
+.royal-message {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    margin-top: 30px;
+
+    padding: 28px;
+
+    border: 1px solid rgba(212, 175, 103, 0.2);
+
+    border-radius: 17px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(212, 175, 103, 0.07),
+        rgba(212, 175, 103, 0.01)
+    );
+}
+
+.royal-message > span {
+
+    font-size: 45px;
+
+    color: var(--gold-light);
+}
+
+.royal-message h3 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 27px;
+
+    color: var(--gold-light);
+
+    margin-bottom: 6px;
+}
+
+.royal-message p {
+
+    font-size: 12px;
+
+    color: var(--text-secondary);
+
+    line-height: 1.9;
+}
+
+.secure-note {
+
+    margin-top: 30px;
+
+    color: var(--gold);
+
+    text-align: center;
+
+    font-size: 10px;
+
+    letter-spacing: 2.5px;
+
+    line-height: 2;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.profile-footer {
+
+    padding: 42px 20px;
+
+    background: #0d151f;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+.profile-footer h3 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    color: var(--gold-light);
+
+    font-size: 30px;
+
+    letter-spacing: 4px;
+}
+
+.profile-footer p {
+
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CSS ANIMATION
+========================================= */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+
+        padding: 20px 5%;
+    }
+
+    .brand {
+
+        font-size: 26px;
+
+        letter-spacing: 2px;
+    }
+
+    .back-link {
+
+        padding: 11px 15px;
+
+        font-size: 11px;
+    }
+
+    .profile-container {
+
+        width: 92%;
+
+        margin-top: 35px;
+    }
+
+    .profile-card {
+
+        padding: 25px;
+    }
+
+    .profile-avatar {
+
+        width: 90px;
+
+        height: 90px;
+
+        font-size: 45px;
+    }
+
+    .profile-card-header {
+
+        gap: 20px;
+    }
+
+    .management-card {
+
+        padding: 18px;
+
+        gap: 12px;
+    }
+
+    .management-icon {
+
+        width: 45px;
+
+        height: 45px;
+
+        font-size: 24px;
+    }
+
+    .management-content h3 {
+
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 540px) {
+
+    .navbar {
+
+        gap: 10px;
+    }
+
+    .brand {
+
+        font-size: 21px;
+
+        letter-spacing: 1px;
+    }
+
+    .back-link {
+
+        padding: 10px;
+
+        font-size: 10px;
+    }
+
+    .profile-heading h1 {
+
+        font-size: 48px;
+    }
+
+    .profile-card {
+
+        padding: 20px;
+
+        border-radius: 18px;
+    }
+
+    .profile-card-header {
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .profile-identity h2 {
+
+        font-size: 32px;
+    }
+
+    .information-grid,
+    .profile-actions,
+    .management-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .management-card {
+
+        min-height: 100px;
+    }
+
+    .activity-card {
+
+        padding: 20px;
+    }
+
+    .activity-heading h2 {
+
+        font-size: 27px;
+    }
+
+    .activity-row {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+    .activity-row strong {
+
+        text-align: left;
+    }
+
+    .royal-message {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 20px;
+    }
+
+    .royal-message h3 {
+
+        font-size: 25px;
+    }
+
+    .eyebrow {
+
+        letter-spacing: 2px;
+
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   ROYAL FEAST - EDIT PROFILE MANAGEMENT
+========================================== */
+
+.rf-edit-page {
+    --rf-gold: #e7c77d;
+    --rf-light-gold: #f5dfa3;
+    --rf-muted: #a3b2c4;
+    --rf-border: rgba(231, 199, 125, 0.15);
+
+    margin: 0;
+    min-height: 100vh;
+    color: #edf2f7;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #202e3a 0%,
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #111923,
+            #141c25
+        );
+
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+.rf-edit-page *,
+.rf-edit-page *::before,
+.rf-edit-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   NAVIGATION BAR
+========================================== */
+
+.rf-edit-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px 6%;
+
+    background: #0f1721;
+    border-bottom: 1px solid var(--rf-border);
+}
+
+.rf-edit-brand {
+    color: var(--rf-light-gold);
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+.rf-edit-back {
+    padding: 13px 22px;
+    border: 1px solid var(--rf-border);
+    border-radius: 9px;
+
+    color: var(--rf-gold);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+}
+
+.rf-edit-back:hover {
+    background: rgba(231, 199, 125, 0.08);
+    border-color: var(--rf-gold);
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.rf-edit-container {
+    width: 92%;
+    max-width: 900px;
+    margin: 55px auto 75px;
+}
+
+.rf-edit-intro {
+    margin-bottom: 35px;
+}
+
+.rf-edit-eyebrow {
+    color: var(--rf-gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.rf-edit-intro h1 {
+    margin: 15px 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 500;
+
+    color: var(--rf-light-gold);
+}
+
+.rf-edit-intro p {
+    color: var(--rf-muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   PROFILE CARD
+========================================== */
+
+.rf-edit-card {
+    padding: 40px;
+
+    background: linear-gradient(
+        145deg,
+        #1a2834,
+        #16212c
+    );
+
+    border: 1px solid var(--rf-border);
+    border-radius: 24px;
+
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.2);
+
+    animation: rfEditAppear 0.6s ease both;
+}
+
+@keyframes rfEditAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   CUSTOMER AVATAR
+========================================== */
+
+.rf-edit-user {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.rf-edit-avatar {
+    position: relative;
+
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #c4a45f;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #35414b,
+        #222e37
+    );
+
+    color: var(--rf-light-gold);
+    font-family: Georgia, serif;
+    font-size: 48px;
+}
+
+.rf-edit-avatar span {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    width: 28px;
+    height: 28px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: var(--rf-gold);
+    color: #111923;
+    font-size: 17px;
+}
+
+.rf-edit-user-info {
+    min-width: 0;
+}
+
+.rf-edit-user-info h2 {
+    margin: 10px 0;
+
+    color: var(--rf-light-gold);
+    font-family: Georgia, serif;
+    font-size: 30px;
+
+    overflow-wrap: anywhere;
+}
+
+.rf-edit-user-info p {
+    color: var(--rf-muted);
+    margin: 0 0 12px;
+}
+
+.rf-edit-active {
+    display: inline-block;
+
+    padding: 7px 12px;
+    border-radius: 25px;
+
+    color: #9bdfc0;
+    background: rgba(155, 223, 192, 0.08);
+    border: 1px solid rgba(155, 223, 192, 0.18);
+
+    font-size: 11px;
+}
+
+.rf-edit-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.09);
+    margin: 30px 0;
+}
+
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+
+.rf-edit-section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 25px;
+}
+
+.rf-edit-section-title span {
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+    background: rgba(231, 199, 125, 0.08);
+
+    color: var(--rf-gold);
+    font-size: 23px;
+}
+
+.rf-edit-section-title h2 {
+    margin: 0;
+
+    color: var(--rf-light-gold);
+    font-family: Georgia, serif;
+    font-size: 26px;
+}
+
+
+/* ==========================================
+   FORM FIELDS
+========================================== */
+
+.rf-edit-field {
+    margin-bottom: 25px;
+}
+
+.rf-edit-field label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #c8d3df;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rf-edit-field label span {
+    color: var(--rf-gold);
+}
+
+.rf-edit-field input,
+.rf-edit-field textarea {
+    display: block;
+    width: 100%;
+
+    padding: 17px 18px;
+
+    background: #111b26;
+    color: #f1f5f9;
+
+    border: 1px solid #303d49;
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.rf-edit-field input:hover,
+.rf-edit-field textarea:hover {
+    border-color: #a88b51;
+    background: #14202b;
+}
+
+.rf-edit-field input:focus,
+.rf-edit-field textarea:focus {
+    border-color: #e7c77d;
+
+    box-shadow:
+        0 0 0 3px rgba(231, 199, 125, 0.09),
+        0 0 18px rgba(231, 199, 125, 0.07);
+
+    background: #15212c;
+}
+
+.rf-edit-field input::placeholder,
+.rf-edit-field textarea::placeholder {
+    color: #748596;
+}
+
+.rf-edit-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.rf-edit-field small {
+    display: block;
+
+    margin-top: 9px;
+
+    color: var(--rf-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   READ ONLY ACCOUNT INFORMATION
+========================================== */
+
+.rf-edit-readonly-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.rf-edit-readonly {
+    padding: 17px;
+
+    background: rgba(17, 27, 38, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+
+    color: var(--rf-muted);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   ACCOUNT SECURITY NOTICE
+========================================== */
+
+.rf-edit-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding: 20px;
+    margin: 5px 0 28px;
+
+    border: 1px solid var(--rf-border);
+    border-radius: 12px;
+
+    background: rgba(231, 199, 125, 0.035);
+}
+
+.rf-edit-security-icon {
+    color: var(--rf-gold);
+    font-size: 28px;
+}
+
+.rf-edit-security h3 {
+    margin: 0 0 8px;
+
+    color: var(--rf-light-gold);
+    font-size: 15px;
+}
+
+.rf-edit-security p {
+    margin: 0;
+
+    color: var(--rf-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   SAVE AND CANCEL BUTTONS
+========================================== */
+
+.rf-edit-actions {
+    display: grid;
+    gap: 14px;
+}
+
+.rf-edit-save,
+.rf-edit-cancel {
+    display: block;
+    width: 100%;
+
+    padding: 18px 20px;
+    border-radius: 10px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.rf-edit-save {
+    border: 1px solid #d8b56b;
+
+    background: linear-gradient(
+        110deg,
+        #f5dfa3,
+        #c49b49
+    );
+
+    color: #111923;
+}
+
+.rf-edit-save:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(231, 199, 125, 0.2);
+}
+
+.rf-edit-save:active {
+    transform: translateY(0);
+}
+
+.rf-edit-cancel {
+    border: 1px solid #8b754a;
+    color: var(--rf-gold);
+    background: transparent;
+}
+
+.rf-edit-cancel:hover {
+    background: rgba(231, 199, 125, 0.07);
+    border-color: var(--rf-gold);
+}
+
+.rf-edit-save:focus-visible,
+.rf-edit-cancel:focus-visible,
+.rf-edit-back:focus-visible {
+    outline: 2px solid var(--rf-gold);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   ERROR AND SUCCESS MESSAGES
+========================================== */
+
+.rf-edit-error {
+    padding: 17px 20px;
+    margin-bottom: 25px;
+
+    background: rgba(221, 104, 104, 0.08);
+    border: 1px solid rgba(221, 104, 104, 0.3);
+    border-radius: 10px;
+
+    color: #f4a4a4;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rf-profile-success {
+    padding: 18px 22px;
+    margin: 22px 0;
+
+    background: rgba(126, 211, 174, 0.07);
+    border: 1px solid rgba(126, 211, 174, 0.25);
+    border-radius: 10px;
+
+    color: #9bdfc0;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   ACTIVE PROFILE EDIT LINKS
+========================================== */
+
+.rf-profile-edit-button {
+    display: block;
+    padding: 18px 22px;
+
+    background: linear-gradient(
+        110deg,
+        #f5dfa3,
+        #c49b49
+    );
+
+    border-radius: 10px;
+
+    color: #111923;
+    text-decoration: none;
+    text-align: center;
+
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.rf-profile-edit-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(231, 199, 125, 0.18);
+}
+
+.rf-profile-edit-tile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 25px;
+
+    border: 1px solid rgba(231, 199, 125, 0.12);
+    border-radius: 18px;
+
+    background: #192530;
+    color: #edf2f7;
+
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.rf-profile-edit-tile:hover {
+    border-color: #c4a45f;
+    transform: translateY(-3px);
+}
+
+.rf-profile-edit-tile small {
+    display: block;
+    margin-top: 7px;
+    color: #a3b2c4;
+}
+
+.rf-profile-tile-icon {
+    color: #e7c77d;
+    font-size: 26px;
+}
+
+.rf-profile-tile-arrow {
+    margin-left: auto;
+    color: #e7c77d;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.rf-edit-note {
+    margin: 30px 0 0;
+
+    color: var(--rf-gold);
+    text-align: center;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.rf-edit-footer {
+    padding: 40px 20px;
+
+    text-align: center;
+
+    background: #0f1721;
+    border-top: 1px solid var(--rf-border);
+}
+
+.rf-edit-footer h2 {
+    margin: 0 0 12px;
+
+    color: var(--rf-light-gold);
+    font-family: Georgia, serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+}
+
+.rf-edit-footer p {
+    color: var(--rf-muted);
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .rf-edit-navbar {
+        padding: 18px 4%;
+    }
+
+    .rf-edit-brand {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .rf-edit-back {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .rf-edit-container {
+        margin: 35px auto 45px;
+    }
+
+    .rf-edit-card {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .rf-edit-user {
+        gap: 15px;
+    }
+
+    .rf-edit-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 34px;
+    }
+
+    .rf-edit-user-info h2 {
+        font-size: 23px;
+    }
+
+    .rf-edit-readonly-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .rf-edit-section-title h2 {
+        font-size: 21px;
+    }
+
+    .rf-edit-eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .rf-edit-footer h2 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rf-edit-page *,
+    .rf-edit-page *::before,
+    .rf-edit-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.rf-profile-edit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 58px;
+    padding: 18px 24px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        110deg,
+        #f5dfa3,
+        #c49b49
+    );
+
+    color: #111923;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #d4af67;
+    border-radius: 10px;
+    opacity: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.rf-profile-edit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(231, 199, 125, 0.25);
+    color: #111923;
+}
+
+/* ==========================================
+   ROYAL FEAST - CHANGE PASSWORD PAGE
+========================================== */
+
+.cp-page {
+    margin: 0;
+    min-height: 100vh;
+    color: #edf1f7;
+    font-family: 'Poppins', Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #202e3b 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #15202b,
+            #0e1620
+        );
+}
+
+.cp-page *,
+.cp-page *::before,
+.cp-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   NAVIGATION BAR
+========================================== */
+
+.cp-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 26px 6%;
+
+    background: #0e1620;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cp-brand {
+    color: #f4dda0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+.cp-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 24px;
+
+    color: #e9cf91;
+    font-size: 14px;
+    text-decoration: none;
+
+    border: 1px solid rgba(212, 175, 103, 0.18);
+    border-radius: 10px;
+
+    transition: all 0.3s ease;
+}
+
+.cp-back-link:hover {
+    color: #f8e3ae;
+    border-color: #d4af67;
+    background: rgba(212, 175, 103, 0.06);
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.cp-container {
+    width: 90%;
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 65px 0 85px;
+}
+
+.cp-page-heading {
+    margin-bottom: 38px;
+}
+
+.cp-eyebrow {
+    display: block;
+
+    color: #e4c47a;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    line-height: 1.8;
+}
+
+.cp-page-heading h1 {
+    margin: 15px 0;
+
+    color: #f4dda0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 600;
+
+    line-height: 1.15;
+}
+
+.cp-page-heading p {
+    color: #a7b6c8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   MAIN PASSWORD CARD
+========================================== */
+
+.cp-card {
+    padding: 40px;
+
+    background: linear-gradient(
+        145deg,
+        #1c2936,
+        #15212c
+    );
+
+    border: 1px solid
+        rgba(212, 175, 103, 0.22);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.18);
+
+    animation: cpFadeIn 0.6s ease;
+}
+
+@keyframes cpFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cp-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cp-heading-icon {
+    width: 70px;
+    height: 70px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 34px;
+    color: #f3d795;
+
+    background: rgba(212, 175, 103, 0.09);
+
+    border: 1px solid
+        rgba(212, 175, 103, 0.20);
+
+    border-radius: 18px;
+}
+
+.cp-card-heading h2 {
+    margin: 8px 0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+
+    color: #f3d795;
+}
+
+.cp-card-heading p {
+    margin: 0;
+
+    color: #a7b6c8;
+    font-size: 13px;
+}
+
+.cp-divider {
+    height: 1px;
+
+    margin: 30px 0;
+
+    background: rgba(255, 255, 255, 0.10);
+}
+
+
+/* ==========================================
+   PASSWORD INPUT FIELDS
+========================================== */
+
+.cp-input-group {
+    margin-bottom: 28px;
+}
+
+.cp-input-group label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #c5cfda;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cp-input-group label span {
+    color: #e4c47a;
+}
+
+.cp-input-wrapper {
+    position: relative;
+}
+
+.cp-field-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 18px;
+
+    transform: translateY(-50%);
+
+    color: #d8b970;
+
+    font-size: 20px;
+
+    pointer-events: none;
+}
+
+.cp-input-wrapper input {
+    width: 100%;
+    height: 60px;
+
+    padding: 16px 18px 16px 52px;
+
+    background: #111c27;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.10);
+
+    border-radius: 11px;
+
+    color: #f5f7fa;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+.cp-input-wrapper input::placeholder {
+    color: #8593a5;
+}
+
+.cp-input-wrapper input:hover {
+    border-color: rgba(212, 175, 103, 0.5);
+}
+
+.cp-input-wrapper input:focus {
+    border-color: #d9b96e;
+
+    background: #14212d;
+
+    box-shadow:
+        0 0 0 3px rgba(212, 175, 103, 0.08),
+        0 0 20px rgba(212, 175, 103, 0.09);
+}
+
+.cp-input-group small {
+    display: block;
+
+    margin-top: 9px;
+
+    color: #91a1b3;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   PASSWORD REQUIREMENTS
+========================================== */
+
+.cp-requirements {
+    margin-top: 35px;
+    padding: 24px;
+
+    background: rgba(212, 175, 103, 0.045);
+
+    border: 1px solid
+        rgba(212, 175, 103, 0.17);
+
+    border-radius: 13px;
+}
+
+.cp-requirements-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #f0d694;
+}
+
+.cp-requirements-heading span {
+    font-size: 23px;
+}
+
+.cp-requirements-heading h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.cp-requirements ul {
+    margin: 18px 0 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.cp-requirements li {
+    position: relative;
+
+    padding-left: 27px;
+    margin-bottom: 13px;
+
+    color: #aebccb;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.cp-requirements li:last-child {
+    margin-bottom: 0;
+}
+
+.cp-requirements li::before {
+    content: "✓";
+
+    position: absolute;
+    left: 0;
+
+    color: #e6ca85;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.cp-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    margin-bottom: 30px;
+    padding: 20px;
+
+    background: rgba(185, 70, 80, 0.08);
+
+    border: 1px solid
+        rgba(237, 130, 139, 0.28);
+
+    border-left: 4px solid #df858b;
+
+    border-radius: 12px;
+
+    color: #efaaa9;
+}
+
+.cp-error > span {
+    font-size: 24px;
+}
+
+.cp-error strong {
+    font-size: 15px;
+}
+
+.cp-error p {
+    margin: 7px 0 0;
+
+    color: #e4b9bc;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   SECURITY NOTE
+========================================== */
+
+.cp-security-note {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin: 25px 0;
+
+    padding: 18px;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border-radius: 12px;
+}
+
+.cp-security-note span {
+    color: #e4c47a;
+    font-size: 30px;
+}
+
+.cp-security-note p {
+    margin: 0;
+
+    color: #a7b6c8;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.cp-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cp-submit-button,
+.cp-cancel-button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 58px;
+
+    padding: 16px 22px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.cp-submit-button {
+    color: #111923;
+
+    background: linear-gradient(
+        110deg,
+        #f5dfa3,
+        #c49b49
+    );
+
+    border: 1px solid #d4af67;
+
+    box-shadow:
+        0 8px 22px rgba(212, 175, 103, 0.10);
+}
+
+.cp-submit-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(212, 175, 103, 0.25);
+
+    background: linear-gradient(
+        110deg,
+        #fff0be,
+        #d7b165
+    );
+}
+
+.cp-submit-button:active {
+    transform: translateY(0);
+}
+
+.cp-cancel-button {
+    color: #e4c47a;
+
+    background: transparent;
+
+    border: 1px solid
+        rgba(212, 175, 103, 0.35);
+}
+
+.cp-cancel-button:hover {
+    background: rgba(212, 175, 103, 0.08);
+
+    border-color: #d4af67;
+}
+
+.cp-page a:focus-visible,
+.cp-page button:focus-visible {
+    outline: 2px solid #f5dfa3;
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   SECURITY CAPTION
+========================================== */
+
+.cp-secure-caption {
+    margin: 30px 0 0;
+
+    text-align: center;
+
+    color: #d5b879;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.cp-footer {
+    padding: 40px 20px;
+
+    text-align: center;
+
+    background: #0e1620;
+
+    border-top: 1px solid
+        rgba(255, 255, 255, 0.07);
+}
+
+.cp-footer h3 {
+    margin: 0 0 12px;
+
+    color: #f4dda0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 28px;
+
+    letter-spacing: 4px;
+}
+
+.cp-footer p {
+    color: #a7b6c8;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .cp-navbar {
+        padding: 20px 5%;
+    }
+
+    .cp-brand {
+        font-size: 23px;
+        letter-spacing: 2px;
+    }
+
+    .cp-back-link {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+    .cp-container {
+        padding: 40px 0 60px;
+    }
+
+    .cp-card {
+        padding: 25px;
+    }
+
+    .cp-card-heading h2 {
+        font-size: 29px;
+    }
+
+    .cp-heading-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .cp-card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .cp-brand {
+        font-size: 18px;
+    }
+
+    .cp-card-heading {
+        gap: 12px;
+    }
+
+    .cp-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .cp-requirements {
+        padding: 18px;
+    }
+
+    .cp-input-wrapper input {
+        font-size: 13px;
+    }
+
+    .cp-footer h3 {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cp-page *,
+    .cp-page *::before,
+    .cp-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* ACTIVE CHANGE PASSWORD BUTTON */
+
+.rf-change-password-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 58px;
+
+    padding: 18px 24px;
+    box-sizing: border-box;
+
+    color: #e8cb89;
+
+    background: transparent;
+
+    border: 1px solid
+        rgba(212, 175, 103, 0.40);
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    opacity: 1;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.rf-change-password-button:hover {
+
+    color: #f5dfa3;
+
+    background: rgba(212, 175, 103, 0.08);
+
+    border-color: #d4af67;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(212, 175, 103, 0.10);
+}
+
+
+/* ACTIVE PASSWORD FEATURE CARD */
+
+.rf-password-feature {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    min-height: 130px;
+
+    padding: 25px;
+
+    color: #edf1f7;
+    text-decoration: none;
+
+    background: linear-gradient(
+        135deg,
+        #1b2834,
+        #15212c
+    );
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: 18px;
+
+    transition: all 0.3s ease;
+}
+
+.rf-password-feature:hover {
+
+    border-color: #d4af67;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.rf-password-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+
+    background: rgba(212, 175, 103, 0.08);
+
+    border: 1px solid
+        rgba(212, 175, 103, 0.15);
+
+    border-radius: 14px;
+
+    color: #e8cb89;
+    font-size: 27px;
+}
+
+.rf-password-feature-content {
+    flex: 1;
+}
+
+.rf-password-feature-content h3 {
+    margin: 0 0 8px;
+
+    color: #edf1f7;
+    font-size: 16px;
+}
+
+.rf-password-feature-content p {
+    margin: 0;
+
+    color: #a7b6c8;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.rf-password-feature-arrow {
+    color: #e4c47a;
+    font-size: 25px;
+
+    transition: transform 0.3s ease;
+}
+
+.rf-password-feature:hover
+.rf-password-feature-arrow {
+
+    transform: translateX(5px);
+}
+
+
+.payment-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px;
+    min-height: 120px;
+    background: linear-gradient(
+        145deg,
+        #1b2834,
+        #15212d
+    );
+    border: 1px solid rgba(
+        232, 203, 137, 0.12
+    );
+    border-radius: 16px;
+    text-decoration: none;
+    color: #f3f5f8;
+    transition: 0.3s;
+}
+
+.payment-profile-link:hover {
+    border-color: #e8cb89;
+    transform: translateY(-3px);
+}
+
+.payment-profile-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 26px;
+    color: #e8cb89;
+    background: rgba(
+        232, 203, 137, 0.08
+    );
+}
+
+.payment-profile-link h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.payment-profile-link p {
+    font-size: 13px;
+    color: #a7b5c6;
+}
+
+.payment-profile-arrow {
+    margin-left: auto;
+    color: #e8cb89;
+    font-size: 24px;
+}
+
+
+/* PROFILE - MY FAVOURITES CARD */
+
+.royal-favourite-profile-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 25px;
+
+    min-height: 120px;
+
+    background: linear-gradient(
+        135deg,
+        #1a2834,
+        #16212b
+    );
+
+    border: 1px solid rgba(215, 180, 106, 0.15);
+
+    border-radius: 16px;
+
+    color: #f2f6fc;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.royal-favourite-profile-card:hover {
+
+    transform: translateY(-3px);
+
+    border-color: rgba(215, 180, 106, 0.65);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.royal-favourite-profile-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    font-size: 28px;
+
+    color: #efd396;
+
+    background: rgba(215, 180, 106, 0.08);
+
+    border-radius: 12px;
+}
+
+.royal-favourite-profile-card h3 {
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.royal-favourite-profile-card p {
+
+    font-size: 12px;
+
+    color: #a9b8c9;
+
+    line-height: 1.7;
+}
+
+.royal-favourite-profile-arrow {
+
+    margin-left: auto;
+
+    color: #d7b46a;
+
+    font-size: 25px;
+}
+
+/* PROFILE - MY FAVOURITES CARD */
+
+.royal-favourite-profile-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 25px;
+
+    min-height: 120px;
+
+    background: linear-gradient(
+        135deg,
+        #1a2834,
+        #16212b
+    );
+
+    border: 1px solid rgba(215, 180, 106, 0.15);
+
+    border-radius: 16px;
+
+    color: #f2f6fc;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.royal-favourite-profile-card:hover {
+
+    transform: translateY(-3px);
+
+    border-color: rgba(215, 180, 106, 0.65);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.royal-favourite-profile-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    font-size: 28px;
+
+    color: #efd396;
+
+    background: rgba(215, 180, 106, 0.08);
+
+    border-radius: 12px;
+}
+
+.royal-favourite-profile-card h3 {
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.royal-favourite-profile-card p {
+
+    font-size: 12px;
+
+    color: #a9b8c9;
+
+    line-height: 1.7;
+}
+
+.royal-favourite-profile-arrow {
+
+    margin-left: auto;
+
+    color: #d7b46a;
+
+    font-size: 25px;
+}
+
+/* ==========================================
+   ROYAL FEAST - PREMIUM PROFILE ENHANCEMENT
+=========================================== */
+
+.rf-profile-page {
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+    --rf-px: 0px;
+    --rf-py: 0px;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(212,175,103,.06),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #0c1424,
+            #162236,
+            #0b1320
+        );
+
+}
+
+
+/* ==========================================
+   PROFILE CONTAINER
+=========================================== */
+
+.rf-profile-page .profile-container {
+
+    max-width: 1350px;
+
+    width: 90%;
+
+    margin: 35px auto 70px;
+
+}
+
+
+/* ==========================================
+   CINEMATIC PROFILE BANNER
+=========================================== */
+
+.rf-profile-page .rf-profile-banner {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    min-height: 340px;
+
+    padding: 55px 35px 65px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 22px;
+
+    border: 1px solid rgba(212,175,103,.25);
+
+    background: #101923;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.25);
+
+}
+
+.rf-profile-banner-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -3;
+
+    background-image:
+        url("../images/profile-banner.jpg");
+
+    background-size: cover;
+
+    background-position: center 45%;
+
+    background-repeat: no-repeat;
+
+    filter: brightness(.85);
+
+    transition:
+        transform .9s cubic-bezier(.2,.7,.2,1),
+        filter .9s ease;
+
+    pointer-events: none;
+
+}
+
+.rf-profile-banner-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,14,25,.88),
+            rgba(8,14,25,.57),
+            rgba(8,14,25,.88)
+        );
+
+    pointer-events: none;
+
+}
+
+.rf-profile-banner-light {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(243,217,155,var(--rf-opacity)),
+            transparent 260px
+        );
+
+    pointer-events: none;
+
+}
+
+.rf-profile-banner-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 800px;
+
+    animation: rf-profile-reveal .9s ease both;
+
+}
+
+.rf-profile-page .rf-profile-banner h1 {
+
+    color: #ffffff;
+
+    font-size: clamp(42px, 6vw, 76px);
+
+    font-weight: 600;
+
+    margin: 20px 0;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,.6);
+
+}
+
+.rf-profile-banner h1 span {
+
+    color: #f5dfa3;
+
+}
+
+.rf-profile-page .rf-profile-banner p {
+
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    color: #dce2eb;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+}
+
+.rf-profile-banner-divider {
+
+    color: #d4af67;
+
+    font-size: 23px;
+
+    letter-spacing: 5px;
+
+    margin: 22px 0;
+
+}
+
+.rf-profile-banner-btn {
+
+    display: inline-block;
+
+    padding: 12px 22px;
+
+    border: 1px solid rgba(212,175,103,.55);
+
+    border-radius: 8px;
+
+    background: rgba(255,255,255,.04);
+
+    color: #f5dfa3;
+
+    font-size: 12px;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-profile-banner-btn:hover {
+
+    transform: translateY(-3px);
+
+    background: #d4af67;
+
+    color: #101923;
+
+    box-shadow:
+        0 0 25px rgba(212,175,103,.3);
+
+}
+
+.rf-profile-banner-caption {
+
+    position: absolute;
+
+    right: 25px;
+
+    bottom: 17px;
+
+    color: #f5dfa3;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   FLOATING GOLDEN PARTICLES
+=========================================== */
+
+.rf-profile-star {
+
+    position: absolute;
+
+    color: rgba(243,217,155,.7);
+
+    pointer-events: none;
+
+    animation:
+        rf-profile-float 6s ease-in-out infinite;
+
+}
+
+.rf-star-one {
+
+    top: 24%;
+
+    left: 12%;
+
+    font-size: 28px;
+
+}
+
+.rf-star-two {
+
+    top: 20%;
+
+    right: 13%;
+
+    font-size: 34px;
+
+    animation-delay: -2s;
+
+}
+
+.rf-star-three {
+
+    bottom: 22%;
+
+    right: 8%;
+
+    font-size: 18px;
+
+    animation-delay: -4s;
+
+}
+
+@keyframes rf-profile-float {
+
+    0%, 100% {
+
+        transform:
+            translateY(0)
+            rotate(0);
+
+        opacity: .5;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-14px)
+            rotate(12deg);
+
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes rf-profile-reveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   PREMIUM CUSTOMER PROFILE CARD
+=========================================== */
+
+.rf-profile-page .profile-card {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(212,175,103,var(--rf-opacity)),
+            transparent 320px
+        ),
+        linear-gradient(
+            135deg,
+            #1b293e,
+            #121d2e
+        );
+
+    border: 1px solid rgba(212,175,103,.26);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.22);
+
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-profile-page .profile-card:hover {
+
+    border-color: rgba(212,175,103,.6);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.28),
+        0 0 35px rgba(212,175,103,.08);
+
+}
+
+.rf-profile-page .profile-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 15%;
+
+    right: 15%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #f5dfa3,
+            transparent
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   ANIMATED PROFILE AVATAR
+=========================================== */
+
+.rf-profile-page .profile-avatar {
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #66573c,
+            #263247 65%
+        );
+
+    border: 2px solid #d4af67;
+
+    box-shadow:
+        0 0 0 7px rgba(212,175,103,.055),
+        0 0 30px rgba(212,175,103,.12);
+
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+
+}
+
+.rf-profile-page .profile-avatar:hover {
+
+    transform:
+        scale(1.08)
+        rotate(-5deg);
+
+    box-shadow:
+        0 0 0 9px rgba(212,175,103,.08),
+        0 0 35px rgba(212,175,103,.35);
+
+}
+
+.rf-profile-page .active-dot {
+
+    animation:
+        rf-profile-pulse 2.5s ease infinite;
+
+}
+
+@keyframes rf-profile-pulse {
+
+    0%, 100% {
+
+        box-shadow:
+            0 0 0 0 rgba(145,213,181,.35);
+
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 0 5px rgba(145,213,181,.04);
+
+    }
+
+}
+
+
+/* ==========================================
+   PERSONAL INFORMATION FIELDS
+=========================================== */
+
+.rf-profile-page .field-value {
+
+    border: 1px solid rgba(212,175,103,.09);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(9,17,29,.75),
+            rgba(16,26,43,.95)
+        );
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+
+}
+
+.rf-profile-page .field-value:hover {
+
+    transform: translateY(-2px);
+
+    border-color: rgba(212,175,103,.5);
+
+    box-shadow:
+        0 0 20px rgba(212,175,103,.1);
+
+}
+
+
+/* ==========================================
+   PROFILE ACTION BUTTON ANIMATION
+=========================================== */
+
+.rf-profile-page .rf-profile-edit-button,
+.rf-profile-page .rf-change-password-button {
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+
+}
+
+.rf-profile-page .rf-profile-edit-button::after,
+.rf-profile-page .rf-change-password-button::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent 20%,
+            rgba(255,255,255,.3) 50%,
+            transparent 80%
+        );
+
+    transform: translateX(-130%);
+
+    transition: transform .7s ease;
+
+    pointer-events: none;
+
+}
+
+.rf-profile-page .rf-profile-edit-button:hover::after,
+.rf-profile-page .rf-change-password-button:hover::after {
+
+    transform: translateX(130%);
+
+}
+
+.rf-profile-page .rf-profile-edit-button:hover,
+.rf-profile-page .rf-change-password-button:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 25px rgba(212,175,103,.22);
+
+}
+
+
+/* ==========================================
+   ELEGANT ACCOUNT MANAGEMENT SECTION
+=========================================== */
+
+.rf-profile-page .management-section {
+
+    position: relative;
+
+    isolation: isolate;
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(212,175,103,var(--rf-opacity)),
+            transparent 300px
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(212,175,103,.018) 0 1px,
+            transparent 1px 28px
+        ),
+        rgba(12,20,36,.4);
+
+    border: 1px solid rgba(212,175,103,.12);
+
+}
+
+.rf-profile-page .management-section .section-heading {
+
+    padding-bottom: 20px;
+
+    border-bottom:
+        1px solid rgba(212,175,103,.15);
+
+}
+
+
+/* ==========================================
+   UNIFIED ACCOUNT MANAGEMENT CARDS
+=========================================== */
+
+.rf-profile-page .management-grid > a {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 18px;
+
+    min-height: 125px;
+
+    padding: 24px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1c2b40,
+            #142033
+        );
+
+    border: 1px solid rgba(212,175,103,.16);
+
+    border-radius: 15px;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-profile-page .management-grid > a::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent 25%,
+            rgba(243,217,155,.06) 50%,
+            transparent 75%
+        );
+
+    transform: translateX(-130%);
+
+    transition: transform .8s ease;
+
+    pointer-events: none;
+
+}
+
+.rf-profile-page .management-grid > a:hover::after {
+
+    transform: translateX(130%);
+
+}
+
+.rf-profile-page .management-grid > a:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #d4af67;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.25),
+        0 0 22px rgba(212,175,103,.09);
+
+}
+
+
+/* Consistent management card icons */
+
+.rf-profile-page .management-grid :is(
+    .management-icon,
+    .rf-profile-tile-icon,
+    .rf-password-feature-icon,
+    .royal-favourite-profile-icon,
+    .payment-profile-icon
+) {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 53px;
+
+    height: 53px;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background: rgba(212,175,103,.08);
+
+    border: 1px solid rgba(212,175,103,.17);
+
+    color: #f5dfa3;
+
+    font-size: 27px;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-profile-page .management-grid > a:hover :is(
+    .management-icon,
+    .rf-profile-tile-icon,
+    .rf-password-feature-icon,
+    .royal-favourite-profile-icon,
+    .payment-profile-icon
+) {
+
+    transform:
+        rotate(-7deg)
+        scale(1.08);
+
+    background: rgba(212,175,103,.15);
+
+    box-shadow:
+        0 0 20px rgba(212,175,103,.18);
+
+}
+
+
+/* Consistent card text */
+
+.rf-profile-page .management-grid > a > div:not(
+    .management-icon,
+    .rf-password-feature-icon
+) {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.rf-profile-page .management-grid h3,
+.rf-profile-page .management-grid > a > div > strong {
+
+    display: block;
+
+    color: #edf2f7;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+
+}
+
+.rf-profile-page .management-grid p,
+.rf-profile-page .management-grid > a > div > small {
+
+    display: block;
+
+    color: #a3b2c4;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* Consistent card arrows */
+
+.rf-profile-page .management-grid :is(
+    .card-arrow,
+    .rf-profile-tile-arrow,
+    .rf-password-feature-arrow,
+    .royal-favourite-profile-arrow,
+    .payment-profile-arrow
+) {
+
+    color: #d4af67;
+
+    font-size: 22px;
+
+    margin-left: auto;
+
+    transition: transform .35s ease;
+
+}
+
+.rf-profile-page .management-grid > a:hover :is(
+    .card-arrow,
+    .rf-profile-tile-arrow,
+    .rf-password-feature-arrow,
+    .royal-favourite-profile-arrow,
+    .payment-profile-arrow
+) {
+
+    transform: translateX(5px);
+
+}
+
+
+/* ==========================================
+   ROYAL OFFERS CARD
+=========================================== */
+
+.rf-profile-page .management-grid .rf-profile-offers {
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(212,175,103,var(--rf-opacity)),
+            transparent 180px
+        ),
+        linear-gradient(
+            135deg,
+            #29303a,
+            #182235
+        );
+
+    border-color: rgba(212,175,103,.35);
+
+}
+
+.rf-profile-page .rf-profile-offers h3 {
+
+    color: #f5dfa3;
+
+}
+
+
+/* ==========================================
+   PREMIUM ACCOUNT ACTIVITY
+=========================================== */
+
+.rf-profile-page .activity-card {
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(212,175,103,var(--rf-opacity)),
+            transparent 260px
+        ),
+        linear-gradient(
+            135deg,
+            #1b293c,
+            #131e30
+        );
+
+    border: 1px solid rgba(212,175,103,.2);
+
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-profile-page .activity-card:hover {
+
+    border-color: rgba(212,175,103,.45);
+
+    box-shadow:
+        0 0 25px rgba(212,175,103,.07);
+
+}
+
+.rf-profile-page .activity-row {
+
+    transition: background .3s ease;
+
+}
+
+.rf-profile-page .activity-row:hover {
+
+    background: rgba(212,175,103,.035);
+
+}
+
+
+/* ==========================================
+   ROYAL CUSTOMER MESSAGE
+=========================================== */
+
+.rf-profile-page .royal-message {
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(212,175,103,var(--rf-opacity)),
+            transparent 250px
+        ),
+        linear-gradient(
+            135deg,
+            rgba(212,175,103,.07),
+            rgba(255,255,255,.015)
+        );
+
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.rf-profile-page .royal-message:hover {
+
+    border-color: #d4af67;
+
+    box-shadow:
+        0 0 30px rgba(212,175,103,.09);
+
+}
+
+
+/* ==========================================
+   MOUSE RESPONSIVE BANNER MOVEMENT
+=========================================== */
+
+@media (hover: hover)
+    and (pointer: fine)
+    and (prefers-reduced-motion: no-preference) {
+
+    .rf-profile-banner:hover .rf-profile-banner-image {
+
+        transform:
+            translate(
+                var(--rf-px),
+                var(--rf-py)
+            )
+            scale(1.09);
+
+        filter: brightness(.95);
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+=========================================== */
+
+@media (max-width: 768px) {
+
+    .rf-profile-page .profile-container {
+
+        width: 94%;
+
+        margin-top: 22px;
+
+    }
+
+    .rf-profile-page .rf-profile-banner {
+
+        min-height: 300px;
+
+        padding: 40px 20px 55px;
+
+    }
+
+    .rf-profile-page .management-section {
+
+        padding: 20px;
+
+    }
+
+    .rf-profile-page .management-grid > a {
+
+        padding: 18px;
+
+        gap: 12px;
+
+    }
+
+    .rf-profile-banner-caption {
+
+        display: none;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+=========================================== */
+
+@media (max-width: 540px) {
+
+    .rf-profile-page .rf-profile-banner h1 {
+
+        font-size: 43px;
+
+    }
+
+    .rf-profile-page .rf-profile-banner p {
+
+        font-size: 12px;
+
+    }
+
+    .rf-profile-page .management-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .rf-profile-page .management-grid > a {
+
+        min-height: 100px;
+
+    }
+
+    .rf-profile-page .management-section {
+
+        padding: 16px;
+
+    }
+
+    .rf-profile-star {
+
+        font-size: 17px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+=========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rf-profile-page *,
+    .rf-profile-page *::before,
+    .rf-profile-page *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .rf-profile-page .profile-avatar:hover,
+    .rf-profile-page .management-grid > a:hover,
+    .rf-profile-page .field-value:hover,
+    .rf-profile-banner:hover .rf-profile-banner-image {
+
+        transform: none !important;
+
+    }
+
+}

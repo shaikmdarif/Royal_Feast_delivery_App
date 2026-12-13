@@ -1,0 +1,1331 @@
+@charset "UTF-8";
+@charset "UTF-8";
+
+/* ==========================================
+   ROYAL FEAST - SHARED NAVBAR AND FOOTER
+=========================================== */
+
+.rf-navbar,
+.rf-footer,
+.rf-footer-signature {
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+
+}
+
+
+/* ==========================================
+   PREMIUM GLASS NAVBAR
+=========================================== */
+
+header.navbar.rf-navbar {
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 18px;
+    padding: 16px 5%;
+
+    overflow: visible;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(212, 175, 103, var(--rf-opacity)),
+            transparent 230px
+        ),
+        linear-gradient(
+            120deg,
+            #091321,
+            #152237,
+            #0c1424
+        );
+
+    border-bottom: 1px solid rgba(212,175,103,.35);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.25);
+
+}
+
+.rf-navbar::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d4af67,
+            transparent
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   ROYAL LOGO
+=========================================== */
+
+.rf-navbar .rf-brand {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+
+}
+
+.rf-navbar .rf-crown {
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: #f3d99b;
+
+    font-size: 25px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(212,175,103,.18),
+            rgba(212,175,103,.03)
+        );
+
+    border: 1px solid rgba(212,175,103,.35);
+
+    box-shadow:
+        0 0 20px rgba(212,175,103,.12);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+
+}
+
+.rf-navbar .rf-brand:hover .rf-crown {
+
+    transform: rotate(-12deg) scale(1.1);
+
+    box-shadow:
+        0 0 28px rgba(212,175,103,.45);
+
+}
+
+.rf-brand-text {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+.rf-brand-name {
+
+    color: #ffffff;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+}
+
+.rf-brand-name strong {
+
+    color: #d4af67;
+
+}
+
+.rf-brand-text small {
+
+    font-family: 'Poppins', sans-serif;
+
+    color: #bdaa83;
+
+    font-size: 8px;
+
+    font-weight: 500;
+
+    letter-spacing: 1.6px;
+
+}
+
+
+/* ==========================================
+   ANIMATED NAVIGATION LINKS
+=========================================== */
+
+.rf-navbar .rf-nav-links {
+
+    position: static;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    padding: 6px;
+
+    background: rgba(255,255,255,.035);
+
+    border: 1px solid rgba(212,175,103,.15);
+
+    border-radius: 50px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.04),
+        0 8px 22px rgba(0,0,0,.15);
+
+}
+
+.rf-navbar .rf-nav-links a {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 10px 15px;
+
+    border-radius: 30px;
+
+    color: #c7cfdd;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition:
+        background .35s ease,
+        color .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+/* Remove old navigation underline */
+
+.rf-navbar .rf-nav-links a::after {
+
+    display: none;
+
+}
+
+/* Golden shine */
+
+.rf-navbar .rf-nav-links a::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent 20%,
+            rgba(255,255,255,.35) 50%,
+            transparent 80%
+        );
+
+    transform: translateX(-130%);
+
+    transition: transform .7s ease;
+
+    pointer-events: none;
+
+}
+
+.rf-navbar .rf-nav-links a:hover::before {
+
+    transform: translateX(130%);
+
+}
+
+.rf-navbar .rf-nav-links a:hover,
+.rf-navbar .rf-nav-links a.active {
+
+    color: #0c1424;
+
+    background:
+        linear-gradient(
+            125deg,
+            #f3d99b,
+            #c39b51
+        );
+
+    box-shadow:
+        0 5px 20px rgba(212,175,103,.25);
+
+}
+
+.rf-navbar .rf-nav-links a:hover {
+
+    transform: translateY(-3px);
+
+}
+
+
+/* ==========================================
+   CUSTOMER ACTIONS
+=========================================== */
+
+.rf-navbar .rf-user-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.rf-navbar .rf-cart-link,
+.rf-navbar .rf-account summary {
+
+    padding: 10px 15px;
+
+    color: #f3d99b;
+
+    background: rgba(255,255,255,.025);
+
+    border: 1px solid rgba(212,175,103,.25);
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    transition:
+        background .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+
+}
+
+.rf-navbar .rf-cart-link:hover,
+.rf-navbar .rf-account summary:hover {
+
+    background: rgba(212,175,103,.13);
+
+    box-shadow:
+        0 0 20px rgba(212,175,103,.18);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================
+   MY ACCOUNT DROPDOWN
+=========================================== */
+
+.rf-account {
+
+    position: relative;
+
+}
+
+.rf-account summary {
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    cursor: pointer;
+
+    list-style: none;
+
+}
+
+.rf-account summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.rf-arrow {
+
+    transition: transform .3s ease;
+
+}
+
+.rf-account[open] .rf-arrow {
+
+    transform: rotate(180deg);
+
+}
+
+.rf-account-dropdown {
+
+    position: absolute;
+
+    top: calc(100% + 14px);
+
+    right: 0;
+
+    width: 260px;
+
+    max-width: 85vw;
+
+    padding: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #17263b,
+            #0c1424
+        );
+
+    border: 1px solid rgba(212,175,103,.35);
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.45);
+
+    z-index: 1100;
+
+}
+
+.rf-account[open] .rf-account-dropdown {
+
+    animation:
+        rf-dropdown-enter .3s ease both;
+
+}
+
+.rf-account-heading {
+
+    padding: 14px 12px;
+
+    border-bottom:
+        1px solid rgba(212,175,103,.18);
+
+    margin-bottom: 8px;
+
+}
+
+.rf-account-heading small {
+
+    display: block;
+
+    color: #d4af67;
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
+
+}
+
+.rf-account-heading strong {
+
+    display: block;
+
+    color: #f3d99b;
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.rf-account-dropdown a {
+
+    display: block;
+
+    padding: 11px 12px;
+
+    color: #dce2ec;
+
+    font-size: 12px;
+
+    border-radius: 8px;
+
+    transition:
+        color .3s ease,
+        background .3s ease,
+        padding .3s ease;
+
+}
+
+.rf-account-dropdown a:hover {
+
+    color: #f3d99b;
+
+    background: rgba(212,175,103,.09);
+
+    padding-left: 18px;
+
+}
+
+@keyframes rf-dropdown-enter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   ANIMATED LOGOUT BUTTON
+=========================================== */
+
+.rf-navbar .rf-logout {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 10px 19px;
+
+    border-radius: 9px;
+
+    border: 1px solid #d4af67;
+
+    color: #f3d99b;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    background: transparent;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+
+}
+
+.rf-navbar .rf-logout::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent,
+            rgba(255,255,255,.4),
+            transparent
+        );
+
+    transform: translateX(-120%);
+
+    transition: transform .65s ease;
+
+    pointer-events: none;
+
+}
+
+.rf-navbar .rf-logout:hover::after {
+
+    transform: translateX(120%);
+
+}
+
+.rf-navbar .rf-logout:hover {
+
+    color: #0c1424;
+
+    background: #d4af67;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(212,175,103,.35);
+
+}
+
+
+/* ==========================================
+   PREMIUM FOOTER BACKGROUND
+=========================================== */
+
+footer.footer.rf-footer {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 45px 6% 22px;
+
+    margin-top: 0;
+
+    text-align: left;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(212,175,103,var(--rf-opacity)),
+            transparent 300px
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(212,175,103,.018) 0 1px,
+            transparent 1px 35px
+        ),
+        linear-gradient(
+            125deg,
+            #080e19,
+            #101e32 55%,
+            #17263b
+        );
+
+    border-top:
+        1px solid rgba(212,175,103,.3);
+
+    color: #c4cbd7;
+
+}
+
+
+/* ==========================================
+   GOLDEN FOOTER DIVIDER
+=========================================== */
+
+.rf-footer-divider {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    color: #d4af67;
+
+    font-size: 25px;
+
+    margin-bottom: 35px;
+
+}
+
+.rf-footer-divider span {
+
+    width: 100px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d4af67,
+            transparent
+        );
+
+}
+
+
+/* ==========================================
+   FOOTER LAYOUT
+=========================================== */
+
+.rf-footer-grid {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr 1fr 1fr 1.3fr;
+
+    gap: 35px;
+
+    align-items: start;
+
+    z-index: 2;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+}
+
+.rf-footer-logo {
+
+    display: inline-block;
+
+    font-family:
+        'Cormorant Garamond', serif;
+
+    color: #ffffff;
+
+    font-size: 30px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    transition:
+        color .3s ease,
+        text-shadow .3s ease;
+
+}
+
+.rf-footer-logo strong {
+
+    color: #d4af67;
+
+}
+
+.rf-footer-logo:hover {
+
+    text-shadow:
+        0 0 20px rgba(212,175,103,.35);
+
+}
+
+.rf-footer-subtitle {
+
+    display: block;
+
+    color: #d4af67;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    margin: 10px 0 20px;
+
+}
+
+.rf-footer-brand p {
+
+    max-width: 320px;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: #aab3c3;
+
+    margin: 12px 0;
+
+}
+
+
+/* ==========================================
+   INTERACTIVE FOOTER LINKS
+=========================================== */
+
+.rf-footer-column h3 {
+
+    color: #f3d99b;
+
+    font-family:
+        'Cormorant Garamond', serif;
+
+    font-size: 26px;
+
+    font-weight: 600;
+
+    margin: 0 0 18px;
+
+}
+
+.rf-footer-column a {
+
+    display: block;
+
+    width: fit-content;
+
+    padding: 6px 0;
+
+    color: #aab3c3;
+
+    font-size: 13px;
+
+    transition:
+        color .3s ease,
+        transform .3s ease,
+        text-shadow .3s ease;
+
+}
+
+.rf-footer-column a::before {
+
+    content: "✦";
+
+    color: #d4af67;
+
+    font-size: 8px;
+
+    margin-right: 10px;
+
+}
+
+.rf-footer-column a:hover {
+
+    color: #f3d99b;
+
+    transform: translateX(7px);
+
+    text-shadow:
+        0 0 15px rgba(212,175,103,.3);
+
+}
+
+
+/* ==========================================
+   ROYAL OFFERS FOOTER CARD
+=========================================== */
+
+.rf-footer-signature {
+
+    position: relative;
+
+    padding: 24px;
+
+    border-radius: 16px;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(212,175,103,var(--rf-opacity)),
+            transparent 180px
+        ),
+        rgba(255,255,255,.035);
+
+    border: 1px solid rgba(212,175,103,.2);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.05);
+
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+
+}
+
+.rf-footer-signature:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #d4af67;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.2),
+        0 0 22px rgba(212,175,103,.12);
+
+}
+
+.rf-signature-icon {
+
+    color: #d4af67;
+
+    font-size: 32px;
+
+}
+
+.rf-footer-signature h3 {
+
+    font-family:
+        'Cormorant Garamond', serif;
+
+    color: #f3d99b;
+
+    font-size: 27px;
+
+    margin-bottom: 10px;
+
+}
+
+.rf-footer-signature p {
+
+    color: #aab3c3;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+.rf-footer-offer {
+
+    display: inline-block;
+
+    margin-top: 18px;
+
+    padding: 11px 15px;
+
+    border-radius: 7px;
+
+    border: 1px solid rgba(212,175,103,.5);
+
+    color: #f3d99b;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease;
+
+}
+
+.rf-footer-offer:hover {
+
+    background: #d4af67;
+
+    color: #0c1424;
+
+    box-shadow:
+        0 0 20px rgba(212,175,103,.3);
+
+}
+
+
+/* ==========================================
+   FLOATING FOOTER DECORATIONS
+=========================================== */
+
+.rf-footer-decoration {
+
+    position: absolute;
+
+    font-size: 130px;
+
+    color: rgba(212,175,103,.07);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    animation:
+        rf-footer-float 8s ease-in-out infinite;
+
+}
+
+.rf-decoration-left {
+
+    top: 15px;
+    left: -20px;
+
+}
+
+.rf-decoration-right {
+
+    bottom: 0;
+    right: -15px;
+
+    animation-delay: -4s;
+
+}
+
+@keyframes rf-footer-float {
+
+    0%, 100% {
+
+        transform:
+            translateY(0)
+            rotate(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-12px)
+            rotate(12deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   FOOTER COPYRIGHT
+=========================================== */
+
+.rf-footer .rf-footer-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    padding-top: 20px;
+
+    margin-top: 35px;
+
+    border-top:
+        1px solid rgba(212,175,103,.15);
+
+}
+
+.rf-footer-bottom p {
+
+    margin: 0;
+
+    font-size: 12px;
+
+    color: #aab3c3;
+
+}
+
+.rf-footer-bottom span {
+
+    color: #c9ad76;
+
+    font-size: 11px;
+
+    letter-spacing: .7px;
+
+}
+
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+=========================================== */
+
+.rf-navbar a:focus-visible,
+.rf-navbar button:focus-visible,
+.rf-navbar summary:focus-visible,
+.rf-footer a:focus-visible {
+
+    outline: 2px solid #d4af67;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+=========================================== */
+
+@media (max-width: 1200px) {
+
+    header.navbar.rf-navbar {
+
+        justify-content: space-between;
+
+    }
+
+    .rf-navbar .rf-nav-links {
+
+        order: 3;
+
+        width: 100%;
+
+    }
+
+    .rf-footer-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 30px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+=========================================== */
+
+@media (max-width: 768px) {
+
+    header.navbar.rf-navbar {
+
+        position: relative;
+
+        padding: 16px 4%;
+
+        justify-content: center;
+
+    }
+
+    .rf-navbar .rf-nav-links {
+
+        display: flex;
+
+        flex-direction: row;
+
+        justify-content: center;
+
+        border-radius: 16px;
+
+        gap: 4px;
+
+    }
+
+    .rf-navbar .rf-nav-links a {
+
+        padding: 9px 12px;
+
+        font-size: 11px;
+
+    }
+
+    .rf-navbar .rf-user-actions {
+
+        width: 100%;
+
+    }
+
+    .rf-brand-name {
+
+        font-size: 21px;
+
+    }
+
+    .rf-footer-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .rf-footer .rf-footer-bottom {
+
+        justify-content: center;
+
+        text-align: center;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .rf-footer-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .rf-account-dropdown {
+
+        right: 50%;
+
+        transform: translateX(50%);
+
+    }
+
+    .rf-account[open] .rf-account-dropdown {
+
+        animation: none;
+
+    }
+
+    .rf-footer-logo {
+
+        font-size: 26px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+=========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rf-navbar *,
+    .rf-footer *,
+    .rf-navbar *::before,
+    .rf-navbar *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .rf-navbar a:hover,
+    .rf-navbar button:hover,
+    .rf-footer a:hover,
+    .rf-footer-signature:hover,
+    .rf-navbar .rf-brand:hover .rf-crown {
+
+        transform: none !important;
+
+    }
+
+}
+
+
+
+/* ==========================================
+   CINEMATIC BANNER POINTER MOVEMENT
+=========================================== */
+
+.restaurant-hero,
+.menu-hero {
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-px: 0px;
+    --rf-py: 0px;
+    --rf-opacity: 0;
+
+}
+
+/* Mouse-follow golden spotlight */
+
+.restaurant-hero::after,
+.menu-hero::after {
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(243,217,155,var(--rf-opacity)),
+            transparent 260px
+        ),
+        radial-gradient(
+            circle at 15% 25%,
+            rgba(212,175,103,.09),
+            transparent 30%
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* Pointer responsive image movement */
+
+@media (hover: hover)
+    and (pointer: fine)
+    and (prefers-reduced-motion: no-preference) {
+
+    .hero.restaurant-hero:hover::before,
+    .hero.menu-hero:hover::before {
+
+        transform:
+            translate(
+                var(--rf-px),
+                var(--rf-py)
+            )
+            scale(1.09);
+
+        filter: brightness(.78);
+
+    }
+
+}
+
+
+/* Prevent banner captions overlapping search bar */
+
+.restaurant-hero .hero-caption,
+.menu-hero .hero-caption {
+
+    bottom: 48px;
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero.restaurant-hero::before,
+    .hero.menu-hero::before {
+
+        transform: none !important;
+
+        transition: none !important;
+
+    }
+
+    .restaurant-hero .hero-float,
+    .menu-hero .hero-float {
+
+        animation: none !important;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .restaurant-hero .hero-caption,
+    .menu-hero .hero-caption {
+
+        display: none;
+
+    }
+
+}

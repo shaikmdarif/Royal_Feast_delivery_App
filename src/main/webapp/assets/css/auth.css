@@ -1,0 +1,1881 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+/* =========================================
+   01. ROYAL FEAST THEME
+========================================= */
+
+:root {
+
+    --navy: #101a2d;
+    --navy-light: #1d304a;
+
+    --gold: #d6ad60;
+    --gold-light: #f4d99d;
+
+    --cream: #faf6ed;
+    --burgundy: #672b43;
+
+    --success: #287447;
+    --success-light: #edf7ef;
+
+}
+
+
+/* =========================================
+   02. GLOBAL RESET
+========================================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+
+    font-family: 'DM Sans', sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #101a2d,
+        #3b2035,
+        #101a2d
+    );
+
+    min-height: 100vh;
+
+    padding: 65px 20px;
+
+}
+
+button,
+input,
+textarea {
+
+    font-family: inherit;
+
+}
+
+::selection {
+
+    background: var(--gold-light);
+    color: var(--navy);
+
+}
+
+
+/* =========================================
+   03. BACK TO HOME
+========================================= */
+
+.back-home {
+
+    position: absolute;
+
+    top: 22px;
+    left: 35px;
+
+    color: var(--gold-light);
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition: 0.3s ease;
+
+}
+
+.back-home:hover {
+
+    color: white;
+
+    transform: translateX(-4px);
+
+}
+
+
+/* =========================================
+   04. AUTHENTICATION PAGE
+========================================= */
+
+.auth-page {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+}
+
+.auth-container {
+
+    width: 100%;
+    max-width: 1120px;
+
+    min-height: 700px;
+
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    border: 1px solid rgba(214, 173, 96, 0.4);
+
+    border-radius: 13px;
+
+    overflow: hidden;
+
+    background: var(--cream);
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+
+    animation: appear 0.8s ease;
+
+}
+
+
+/* =========================================
+   05. LEFT IMAGE SECTION
+========================================= */
+
+.auth-image {
+
+    position: relative;
+
+    min-height: 700px;
+
+    background:
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4")
+        center/cover no-repeat;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 55px;
+
+    color: white;
+
+}
+
+.image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        rgba(10, 20, 37, 0.92),
+        rgba(60, 25, 45, 0.76),
+        rgba(10, 20, 37, 0.90)
+    );
+
+}
+
+.image-content {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* ROYAL CROWN */
+
+.royal-symbol {
+
+    color: var(--gold);
+
+    font-size: 75px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* SUBTITLE */
+
+.image-subtitle,
+.form-subtitle {
+
+    color: var(--gold);
+
+    letter-spacing: 2.5px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* IMAGE HEADING */
+
+.image-content h1 {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(42px, 5vw, 65px);
+
+    line-height: 1.05;
+
+    margin: 25px 0;
+
+}
+
+.image-content h1 span {
+
+    color: var(--gold-light);
+
+}
+
+
+/* IMAGE DESCRIPTION */
+
+.image-content p {
+
+    max-width: 340px;
+
+    color: #e1ded8;
+
+    line-height: 1.9;
+
+    font-size: 13px;
+
+}
+
+.image-bottom {
+
+    margin-top: 65px;
+
+    color: var(--gold);
+
+    letter-spacing: 2px;
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================
+   06. RIGHT AUTHENTICATION FORM
+========================================= */
+
+.auth-form {
+
+    padding: 45px 55px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    min-width: 0;
+
+}
+
+
+/* ROYAL FEAST BRAND */
+
+.form-brand {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--navy);
+
+    margin-bottom: 35px;
+
+}
+
+.form-brand span,
+.form-brand b {
+
+    color: #b68a40;
+
+}
+
+
+/* FORM HEADING */
+
+.form-heading {
+
+    margin-bottom: 28px;
+
+}
+
+.form-heading h2 {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 38px;
+
+    color: var(--navy);
+
+    margin: 12px 0 8px;
+
+}
+
+.form-heading h2 span {
+
+    color: var(--burgundy);
+
+}
+
+.form-heading p {
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   07. FORM INPUT FIELDS
+========================================= */
+
+.input-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+}
+
+.input-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    margin-bottom: 18px;
+
+    min-width: 0;
+
+}
+
+.input-group label {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #24334a;
+
+    margin-bottom: 8px;
+
+}
+
+.input-group input,
+.input-group textarea {
+
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid #ded6c9;
+
+    border-radius: 5px;
+
+    outline: none;
+
+    background: white;
+
+    color: var(--navy);
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 12px;
+
+    transition: 0.3s ease;
+
+}
+
+
+/* TEXTAREA */
+
+.input-group textarea {
+
+    resize: vertical;
+
+    min-height: 75px;
+
+}
+
+
+/* PLACEHOLDER */
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+
+    color: #aaa39a;
+
+}
+
+
+/* INPUT HOVER EFFECT */
+
+.input-group input:hover,
+.input-group textarea:hover {
+
+    border-color: var(--gold);
+
+}
+
+
+/* ROYAL GOLD FOCUS EFFECT */
+
+.input-group input:focus,
+.input-group textarea:focus {
+
+    border-color: #b78b43;
+
+    box-shadow:
+        0 0 0 3px rgba(214, 173, 96, 0.17),
+        0 5px 18px rgba(214, 173, 96, 0.13);
+
+    background: #fffdf8;
+
+}
+
+
+/* BROWSER AUTOFILL */
+
+.input-group input:-webkit-autofill,
+.input-group input:-webkit-autofill:hover,
+.input-group input:-webkit-autofill:focus {
+
+    -webkit-text-fill-color: var(--navy);
+
+    -webkit-box-shadow:
+        0 0 0 1000px #fffdf8 inset;
+
+}
+
+
+/* =========================================
+   08. TERMS AND CONDITIONS
+========================================= */
+
+.terms {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin: 3px 0 20px;
+
+}
+
+.terms input {
+
+    accent-color: #a77b37;
+
+    cursor: pointer;
+
+}
+
+.terms label {
+
+    font-size: 10px;
+
+    color: #777;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   09. ROYAL SUBMIT BUTTON
+========================================= */
+
+.submit-btn {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        110deg,
+        #182943,
+        #672b43,
+        #b28a48
+    );
+
+    background-size: 200% auto;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
+
+}
+
+.submit-btn span {
+
+    display: inline-block;
+
+    margin-left: 12px;
+
+    font-size: 17px;
+
+    transition: transform 0.3s ease;
+
+}
+
+
+/* BUTTON HOVER */
+
+.submit-btn:hover {
+
+    background-position: right center;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(103, 43, 67, 0.3);
+
+}
+
+.submit-btn:hover span {
+
+    transform: translateX(5px);
+
+}
+
+
+/* BUTTON CLICK */
+
+.submit-btn:active {
+
+    transform: translateY(0);
+
+}
+
+.submit-btn:focus-visible {
+
+    outline: 3px solid var(--gold);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =========================================
+   10. LOGIN AND REGISTER LINKS
+========================================= */
+
+.login-text {
+
+    text-align: center;
+
+    margin-top: 22px;
+
+    color: #777;
+
+    font-size: 12px;
+
+}
+
+.login-text a {
+
+    color: #986e31;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+
+}
+
+.login-text a:hover {
+
+    color: var(--burgundy);
+
+    text-decoration: underline;
+
+}
+
+
+/* BOTTOM ROYAL NOTE */
+
+.secure-note {
+
+    text-align: center;
+
+    margin-top: 30px;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #a58b5e;
+
+}
+
+
+/* =========================================
+   11. REGISTRATION SUCCESS AND ERROR
+========================================= */
+
+.success-message,
+.error-message {
+
+    padding: 13px;
+
+    border-radius: 5px;
+
+    margin-bottom: 18px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* REGISTRATION SUCCESS */
+
+.success-message {
+
+    background: #e4f4e9;
+
+    border: 1px solid #a5d3b2;
+
+    border-left: 4px solid #38845b;
+
+    color: #21683b;
+
+}
+
+
+/* LOGIN OR REGISTRATION ERROR */
+
+.error-message {
+
+    background: #fff0ef;
+
+    border: 1px solid #e6b3ae;
+
+    border-left: 4px solid #a12d2d;
+
+    color: #a12d2d;
+
+}
+
+
+/* =========================================
+   12. ROYAL FEAST LOGIN PAGE
+========================================= */
+
+.login-container {
+
+    min-height: 620px;
+
+}
+
+.login-image {
+
+    min-height: 620px;
+
+    background-position: center;
+
+}
+
+.login-form {
+
+    justify-content: center;
+
+}
+
+.login-form .form-brand {
+
+    margin-bottom: 55px;
+
+}
+
+.login-form .form-heading {
+
+    margin-bottom: 35px;
+
+}
+
+.login-form .input-group {
+
+    margin-bottom: 25px;
+
+}
+
+.login-form .submit-btn {
+
+    margin-top: 12px;
+
+}
+
+.login-form .secure-note {
+
+    margin-top: 45px;
+
+}
+
+
+/* =========================================
+   13. PASSWORD CHANGE SUCCESS NOTIFICATION
+========================================= */
+
+.auth-form .password-success-message {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    width: 100%;
+
+    padding: 18px 16px;
+
+    margin: 0 0 24px;
+
+    background: linear-gradient(
+        135deg,
+        #edf7ef,
+        #e1efe6
+    );
+
+    border: 1px solid #b8d8c3;
+
+    border-left: 4px solid #38845b;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 18px rgba(40, 110, 65, 0.08);
+
+    animation: passwordSuccessFade 0.5s ease;
+
+    transition: 0.3s ease;
+
+}
+
+
+/* SUCCESS CIRCULAR CHECK ICON */
+
+.auth-form .password-success-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #d2e9d9;
+
+    color: #287447;
+
+    border: 1px solid #b5d8c1;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+}
+
+
+/* SUCCESS MESSAGE CONTENT */
+
+.auth-form .password-success-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+/* SUCCESS MESSAGE TITLE */
+
+.auth-form .password-success-content h4 {
+
+    margin: 0 0 6px;
+
+    padding: 0;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    color: #22643d;
+
+}
+
+
+/* SUCCESS MESSAGE DESCRIPTION */
+
+.auth-form .password-success-content p {
+
+    margin: 0;
+
+    padding: 0;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    color: #49765a;
+
+}
+
+
+/* SUCCESS MESSAGE HOVER */
+
+.auth-form .password-success-message:hover {
+
+    border-color: #70ae86;
+
+    border-left-color: #38845b;
+
+    box-shadow: 0 8px 24px rgba(40, 110, 65, 0.12);
+
+}
+
+
+/* =========================================
+   14. LEGACY PASSWORD SUCCESS MESSAGE
+
+   Retained for compatibility with any
+   existing page using this class.
+========================================= */
+
+.password-change-success {
+
+    padding: 17px 20px;
+
+    margin: 0 0 24px;
+
+    background: #edf7f0;
+
+    border: 1px solid #b7d9c1;
+
+    border-left: 4px solid #43845e;
+
+    border-radius: 8px;
+
+    color: #286442;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+.password-change-success strong {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+}
+
+.password-change-success p {
+
+    color: #487257;
+
+    margin: 0;
+
+}
+
+
+/* =========================================
+   15. CUSTOMER DASHBOARD
+========================================= */
+
+.dashboard-welcome {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    padding: 65px 35px;
+
+    text-align: center;
+
+    color: white;
+
+    background: linear-gradient(
+        145deg,
+        #182943,
+        #48263b,
+        #101a2d
+    );
+
+    border: 1px solid var(--gold);
+
+    border-radius: 12px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+}
+
+.dashboard-welcome .royal-symbol {
+
+    margin-bottom: 15px;
+
+}
+
+.dashboard-welcome h1 {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 52px;
+
+    color: var(--gold-light);
+
+    margin: 20px 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-welcome p {
+
+    color: #ddd;
+
+    line-height: 1.9;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* DASHBOARD BUTTON */
+
+.dashboard-btn {
+
+    display: inline-block;
+
+    text-decoration: none;
+
+    padding: 15px 25px;
+
+    border-radius: 5px;
+
+}
+
+
+/* LOGOUT BUTTON */
+
+.logout-btn {
+
+    margin-top: 25px;
+
+    padding: 10px 25px;
+
+    color: var(--gold-light);
+
+    border: 1px solid var(--gold);
+
+    background: transparent;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+.logout-btn:hover {
+
+    background: rgba(214, 173, 96, 0.15);
+
+}
+
+
+/* =========================================
+   16. CSS ANIMATIONS
+========================================= */
+
+
+/* PAGE APPEAR ANIMATION */
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* PASSWORD SUCCESS ANIMATION */
+
+@keyframes passwordSuccessFade {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   17. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .auth-container {
+
+        grid-template-columns: 0.8fr 1.2fr;
+
+    }
+
+    .auth-image {
+
+        padding: 30px;
+
+    }
+
+    .auth-form {
+
+        padding: 35px 30px;
+
+    }
+
+    .input-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+
+    }
+
+}
+
+
+/* =========================================
+   18. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 650px) {
+
+    body {
+
+        padding: 70px 12px 20px;
+
+    }
+
+    .back-home {
+
+        top: 22px;
+
+        left: 20px;
+
+    }
+
+    .auth-container {
+
+        max-width: 480px;
+
+        min-height: auto;
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .auth-image {
+
+        min-height: 300px;
+
+        padding: 30px;
+
+    }
+
+    .royal-symbol {
+
+        font-size: 45px;
+
+        margin-bottom: 10px;
+
+    }
+
+    .image-content h1 {
+
+        font-size: 39px;
+
+        margin: 15px 0;
+
+    }
+
+    .image-content p {
+
+        font-size: 11px;
+
+    }
+
+    .image-bottom {
+
+        margin-top: 20px;
+
+    }
+
+    .auth-form {
+
+        padding: 35px 25px;
+
+    }
+
+    .form-heading h2 {
+
+        font-size: 32px;
+
+    }
+
+    .login-container {
+
+        min-height: auto;
+
+    }
+
+    .login-image {
+
+        min-height: 300px;
+
+    }
+
+    .login-form {
+
+        padding: 35px 25px;
+
+    }
+
+    .login-form .form-brand {
+
+        margin-bottom: 30px;
+
+    }
+
+    .login-form .form-heading {
+
+        margin-bottom: 25px;
+
+    }
+
+    .login-form .secure-note {
+
+        margin-top: 30px;
+
+    }
+
+}
+
+
+/* =========================================
+   19. MOBILE DASHBOARD
+========================================= */
+
+@media (max-width: 600px) {
+
+    .dashboard-welcome {
+
+        padding: 45px 20px;
+
+    }
+
+    .dashboard-welcome h1 {
+
+        font-size: 38px;
+
+    }
+
+}
+
+
+/* =========================================
+   20. SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .auth-form .password-success-message {
+
+        padding: 12px;
+
+        gap: 10px;
+
+        margin-bottom: 20px;
+
+    }
+
+    .auth-form .password-success-icon {
+
+        width: 30px;
+
+        height: 30px;
+
+        font-size: 16px;
+
+    }
+
+    .auth-form .password-success-content h4 {
+
+        font-size: 13px;
+
+    }
+
+    .auth-form .password-success-content p {
+
+        font-size: 11px;
+
+    }
+
+    .form-brand {
+
+        font-size: 22px;
+
+    }
+
+    .submit-btn {
+
+        font-size: 11px;
+
+        letter-spacing: 1px;
+
+    }
+
+}
+
+
+/* =========================================
+   21. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-container,
+    .auth-form .password-success-message {
+
+        animation: none;
+
+    }
+
+    .submit-btn,
+    .submit-btn span,
+    .back-home,
+    .input-group input,
+    .input-group textarea {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* =========================================
+   END OF ROYAL FEAST AUTH.CSS
+========================================= */
+
+/* ==========================================
+   22. ROYAL FEAST - AUTHENTICATION
+       MOUSE FOLLOW ENHANCEMENT
+=========================================== */
+
+
+/* ==========================================
+   POINTER VARIABLES
+=========================================== */
+
+.auth-container .rf-pointer {
+
+    --rf-x: 50%;
+    --rf-y: 50%;
+    --rf-opacity: 0;
+    --rf-px: 0px;
+    --rf-py: 0px;
+
+}
+
+
+/* ==========================================
+   PREMIUM AUTHENTICATION CONTAINER
+=========================================== */
+
+.auth-container {
+
+    transition:
+        border-color .4s ease,
+        box-shadow .4s ease;
+
+}
+
+.auth-container:hover {
+
+    border-color: rgba(214,173,96,.7);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.4),
+        0 0 35px rgba(214,173,96,.08);
+
+}
+
+
+/* ==========================================
+   LEFT IMAGE SECTION
+=========================================== */
+
+.auth-container .auth-image.rf-pointer {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background: #101a2d;
+
+}
+
+
+/* ==========================================
+   MOVABLE BACKGROUND IMAGE
+=========================================== */
+
+.auth-image .rf-auth-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -3;
+
+    background-image:
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+
+    transform:
+        translate(0,0)
+        scale(1);
+
+    transition:
+        transform .9s cubic-bezier(.2,.7,.2,1),
+        filter .9s ease;
+
+}
+
+
+/* ==========================================
+   ORIGINAL NAVY AND BURGUNDY OVERLAY
+=========================================== */
+
+.auth-image.rf-pointer .image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,20,37,.92),
+            rgba(60,25,45,.76),
+            rgba(10,20,37,.90)
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   GOLDEN MOUSE FOLLOW SPOTLIGHT
+=========================================== */
+
+.auth-image .rf-auth-spotlight {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(244,217,157,var(--rf-opacity)),
+            rgba(214,173,96,.04) 140px,
+            transparent 280px
+        );
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity .35s ease;
+
+}
+
+
+/* ==========================================
+   KEEP ORIGINAL TEXT ABOVE THE EFFECTS
+=========================================== */
+
+.auth-image.rf-pointer .image-content {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* ==========================================
+   MOUSE FOLLOW IMAGE MOVEMENT
+=========================================== */
+
+@media (hover: hover)
+    and (pointer: fine)
+    and (prefers-reduced-motion: no-preference) {
+
+    .auth-image.rf-pointer:hover
+    .rf-auth-background {
+
+        transform:
+            translate(
+                var(--rf-px),
+                var(--rf-py)
+            )
+            scale(1.12);
+
+        filter: brightness(1.12);
+
+    }
+
+    .auth-image.rf-pointer:hover
+    .rf-auth-spotlight {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* ==========================================
+   ROYAL CROWN ANIMATION
+=========================================== */
+
+.auth-image .royal-symbol {
+
+    width: fit-content;
+
+    transition:
+        transform .4s ease,
+        filter .4s ease;
+
+}
+
+.auth-image:hover .royal-symbol {
+
+    transform:
+        translateY(-5px)
+        rotate(-5deg);
+
+    filter:
+        drop-shadow(
+            0 0 16px rgba(244,217,157,.65)
+        );
+
+}
+
+.auth-image .royal-symbol:hover {
+
+    transform:
+        scale(1.12)
+        rotate(-8deg);
+
+}
+
+
+/* ==========================================
+   GOLDEN HEADING GLOW
+=========================================== */
+
+.auth-image .image-content h1 span {
+
+    transition:
+        text-shadow .4s ease;
+
+}
+
+.auth-image:hover .image-content h1 span {
+
+    text-shadow:
+        0 0 22px rgba(244,217,157,.25);
+
+}
+
+
+/* ==========================================
+   RIGHT FORM MOUSE FOLLOW EFFECT
+=========================================== */
+
+.auth-container .auth-form.rf-pointer {
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at var(--rf-x) var(--rf-y),
+            rgba(214,173,96,var(--rf-opacity)),
+            transparent 260px
+        ),
+        var(--cream);
+
+}
+
+
+/* ==========================================
+   ROYAL BRAND CROWN
+=========================================== */
+
+.auth-form .form-brand span {
+
+    display: inline-block;
+
+    transition:
+        transform .35s ease,
+        filter .35s ease;
+
+}
+
+.auth-form .form-brand:hover span {
+
+    transform:
+        scale(1.15)
+        rotate(-8deg);
+
+    filter:
+        drop-shadow(
+            0 0 8px rgba(214,173,96,.4)
+        );
+
+}
+
+
+/* ==========================================
+   PREMIUM INPUT HOVER EFFECT
+=========================================== */
+
+.auth-form .input-group input,
+.auth-form .input-group textarea {
+
+    transition:
+        border-color .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+
+}
+
+.auth-form .input-group input:hover,
+.auth-form .input-group textarea:hover {
+
+    border-color: #d6ad60;
+
+    box-shadow:
+        0 0 18px rgba(214,173,96,.18);
+
+}
+
+
+/* ==========================================
+   GOLDEN INPUT FOCUS
+=========================================== */
+
+.auth-form .input-group input:focus,
+.auth-form .input-group textarea:focus {
+
+    border-color: #b78b43;
+
+    background: #fffdf8;
+
+    box-shadow:
+        0 0 0 3px rgba(214,173,96,.17),
+        0 5px 22px rgba(214,173,96,.18);
+
+}
+
+.auth-form .input-group label {
+
+    transition:
+        color .3s ease;
+
+}
+
+.auth-form .input-group:focus-within label {
+
+    color: #986e31;
+
+}
+
+
+/* ==========================================
+   ROYAL SUBMIT BUTTON SHINE
+=========================================== */
+
+.auth-form .submit-btn {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+}
+
+
+/* Moving light reflection */
+
+.auth-form .submit-btn::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent 20%,
+            rgba(255,255,255,.35) 50%,
+            transparent 80%
+        );
+
+    transform: translateX(-130%);
+
+    transition:
+        transform .75s ease;
+
+    pointer-events: none;
+
+}
+
+.auth-form
+.submit-btn:not(:disabled):hover::after {
+
+    transform: translateX(130%);
+
+}
+
+
+/* ==========================================
+   PREMIUM BUTTON GLOW
+=========================================== */
+
+.auth-form
+.submit-btn:not(:disabled):hover {
+
+    box-shadow:
+        0 10px 25px rgba(103,43,67,.3),
+        0 0 22px rgba(214,173,96,.2);
+
+}
+
+
+/* ==========================================
+   TERMS AND CONDITIONS HOVER
+=========================================== */
+
+.auth-form .terms label {
+
+    transition:
+        color .3s ease;
+
+}
+
+.auth-form .terms:hover label {
+
+    color: #986e31;
+
+}
+
+
+/* ==========================================
+   BOTTOM ROYAL NOTE
+=========================================== */
+
+.auth-form .secure-note {
+
+    transition:
+        color .35s ease,
+        text-shadow .35s ease;
+
+}
+
+.auth-form .secure-note:hover {
+
+    color: #986e31;
+
+    text-shadow:
+        0 0 12px rgba(214,173,96,.25);
+
+}
+
+
+/* ==========================================
+   TOUCHSCREEN SUPPORT
+=========================================== */
+
+@media (hover: none), (pointer: coarse) {
+
+    .auth-image .rf-auth-background {
+
+        transform: none !important;
+
+    }
+
+    .auth-image .rf-auth-spotlight {
+
+        display: none;
+
+    }
+
+    .auth-container .auth-form.rf-pointer {
+
+        background: var(--cream);
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+=========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-container,
+    .auth-container *,
+    .auth-container *::before,
+    .auth-container *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .auth-image .rf-auth-background,
+    .auth-image .royal-symbol,
+    .auth-image:hover .royal-symbol,
+    .auth-form .form-brand:hover span,
+    .auth-form .submit-btn:hover,
+    .auth-form .submit-btn:hover span {
+
+        transform: none !important;
+
+    }
+
+    .auth-image .rf-auth-spotlight,
+    .auth-form .submit-btn::after {
+
+        display: none;
+
+    }
+
+    .auth-container .auth-form.rf-pointer {
+
+        background: var(--cream);
+
+    }
+
+}
+
+/* ==========================================
+   END OF AUTHENTICATION ENHANCEMENT
+=========================================== */

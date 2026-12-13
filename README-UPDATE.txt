@@ -1,0 +1,5 @@
+ROYAL FEAST - UPDATED SOURCE
+Java 17 / Tomcat 10.1 / MySQL onlinefooddelivery.
+Import as Existing Projects into Workspace. Back up original first; use a separate workspace or remove old project from workspace without deleting files. Configure Tomcat runtime. Set DB password in DBConnection.java or ROYAL_FEAST_DB_PASSWORD environment variable. No database schema changes.
+HomeServlet loads actual active restaurants and available food; index.jsp redirects to /home. Dashboard categories link to menu. Cart uses HttpSession and one restaurant per order; no new table. Placeholder illustrations included; actual local photos can be added to database paths. Home currently uses placeholders. Existing remote hero images/fonts may require internet.
+Test: login, home (3 restaurants/9 dishes with supplied data), menu restaurant filters, cart add/increase/decrease/remove, cross-restaurant rejection, logout. Checkout, orders, profile, payment not implemented. Plaintext password storage remains local-demo only; CSRF protection and production security are not complete. Java model/DAO/util compiled; servlet/JSP and live database not tested here.
