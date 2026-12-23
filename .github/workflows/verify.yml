@@ -1,0 +1,28 @@
+name: Verify Royal Feast
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: mvn -B -ntp clean verify
+      - name: Check deployable archive
+        run: |
+          jar tf target/foodDeliveryApplication.war > "$RUNNER_TEMP/war.txt"
+          grep -Fx 'WEB-INF/views/home.jsp' "$RUNNER_TEMP/war.txt"
+          grep -Fx 'WEB-INF/classes/com/food/util/DBConnection.class' "$RUNNER_TEMP/war.txt"
+          grep -E '^WEB-INF/lib/mysql-connector-j-.*\.jar$' "$RUNNER_TEMP/war.txt"
