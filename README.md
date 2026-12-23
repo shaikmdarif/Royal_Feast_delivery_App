@@ -1,192 +1,84 @@
-\# 👑 Royal Feast — Food Delivery Application
+# Royal Feast
 
+![Java 21](https://img.shields.io/badge/Java-21-92351b) ![Tomcat 10.1](https://img.shields.io/badge/Tomcat-10.1-174761) ![MySQL](https://img.shields.io/badge/Database-MySQL-00695c)
 
+Royal Feast is a Java food ordering app. Browse restaurants, filter menus by diet, apply a coupon and follow an order from checkout to delivery status.
 
-Royal Feast is a Java Full Stack food delivery web application featuring a premium royal-themed user interface, secure customer authentication, restaurant browsing, food ordering and simulated online payments.
+**[Try the live demo](https://royalfeastdeliveryapp-production.up.railway.app/home)** · [Local setup](#local-setup) · [Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
+Use fictional details. UPI, card and net banking payments are simulated. No money moves.
 
+![Royal Feast home page](docs/home.jpg)
 
-\## Features
+## Customer features
 
+- Register, sign in and manage a profile. Passwords use PBKDF2-SHA256.
+- Search dishes, filter vegetarian and non-vegetarian choices, and save favourites.
+- Edit a cart, choose a delivery address and select cash on delivery or a simulated payment.
+- View order history, track or cancel eligible orders, reorder, and review restaurants.
 
+## How the app works
 
-\- Customer registration and authentication
+Jakarta Servlets handle requests and select JSP views. Data access objects use JDBC to read and write MySQL records.
 
-\- PBKDF2-SHA256 password hashing
+| Path | Purpose |
+| --- | --- |
+| [Java](src/main/java/com/food) | Controllers, models, data access and connection utilities |
+| [Web application](src/main/webapp) | JSP views, styles, JavaScript and images |
+| [Database](database) | Schema and sample records |
+| [Maven](pom.xml) and [Docker](Dockerfile) | Package the WAR and run it in Tomcat 10.1 |
 
-\- Restaurant and food menu browsing
+## Local setup
 
-\- Food search and category filtering
+Install Git, MySQL with its command-line client, JDK 21 and Maven 3.9. Use Tomcat 10.1 or the Docker option below.
 
-\- Vegetarian and non-vegetarian filtering
+```sh
+git clone https://github.com/shaikmdarif/Royal_Feast_delivery_App.git
+cd Royal_Feast_delivery_App
+```
 
-\- Shopping cart management
+**Use a fresh local database.** The schema drops existing tables. Run each command separately and stop if database creation fails. Replace `local_user` with your local MySQL account.
 
-\- Checkout and delivery address management
+```sh
+mysql -u local_user -p -e 'CREATE DATABASE onlinefooddelivery'
+mysql -u local_user -p onlinefooddelivery < database/schema.sql
+mysql -u local_user -p onlinefooddelivery < database/seed.sql
+```
 
-\- Cash on Delivery
+In Bash, set the variables in the same terminal that starts Tomcat. Keep credentials out of Git.
 
-\- Simulated UPI, Card and Net Banking payments
+```bash
+export DB_URL='jdbc:mysql://localhost:3306/onlinefooddelivery'
+export DB_USERNAME='local_user'
+read -rsp 'Local database password: ' DB_PASSWORD
+export DB_PASSWORD
+mvn -B -ntp clean verify
+```
 
-\- Royal offers and discount coupons
+Set `CATALINA_HOME` to your local Tomcat installation. On a fresh instance, deploy the WAR and start the server.
 
-\- Order history and order tracking
+```sh
+cp target/foodDeliveryApplication.war "$CATALINA_HOME/webapps/"
+"$CATALINA_HOME/bin/catalina.sh" run
+```
 
-\- Order cancellation and reorder
+Open [the local home page](http://localhost:8080/foodDeliveryApplication/home).
 
-\- Favourite restaurants and food items
+### Docker option
 
-\- Customer profile management
+With Docker Desktop and MySQL accessible from the container, reuse the credentials above. The image builds the WAR and deploys it at the root context.
 
-\- Ratings and reviews
+```sh
+docker build -t royal-feast .
+docker run --rm -p 127.0.0.1:8080:8080 \
+  -e DB_URL=jdbc:mysql://host.docker.internal:3306/onlinefooddelivery \
+  -e DB_USERNAME -e DB_PASSWORD royal-feast
+```
 
-\- Responsive UI with interactive mouse-follow animations
+Open [the container home page](http://localhost:8080/home). If menus are empty, check the seed import and database connectivity.
 
+## Roadmap and support
 
+Planned dashboards cover administration, restaurant owners and delivery partners. See [contribution guidelines](CONTRIBUTING.md) for manual checks and [security reporting](SECURITY.md) for sensitive issues.
 
-\## Technology Stack
-
-
-
-| Layer | Technology |
-
-|---|---|
-
-| Frontend | HTML, CSS, JavaScript, JSP |
-
-| Backend | Java, Jakarta Servlets |
-
-| Architecture | MVC, DAO Design Pattern |
-
-| Database | MySQL |
-
-| Connectivity | JDBC |
-
-| Application Server | Apache Tomcat 10.1 |
-
-| Build Tool | Apache Maven |
-
-| Containerization | Docker |
-
-| Version Control | Git and GitHub |
-
-
-
-\## Project Structure
-
-
-
-\- `src/main/java` — Java backend source code
-
-\- `src/main/webapp` — JSP pages and frontend assets
-
-\- `database/schema.sql` — Database structure
-
-\- `database/seed.sql` — Sample restaurant and food data
-
-\- `pom.xml` — Maven build configuration
-
-\- `Dockerfile` — Container deployment configuration
-
-
-
-\## Database Configuration
-
-
-
-Create a new MySQL database named `onlinefooddelivery`.
-
-
-
-Import `database/schema.sql` followed by `database/seed.sql` into the new database.
-
-
-
-Configure the following environment variables:
-
-
-
-\- DB\_URL
-
-\- DB\_USERNAME
-
-\- DB\_PASSWORD
-
-
-
-Never commit actual database credentials.
-
-
-
-\## Build Application
-
-
-
-&#x20;   mvn clean package
-
-
-
-The generated WAR file is available at:
-
-
-
-&#x20;   target/foodDeliveryApplication.war
-
-
-
-\## Docker Deployment
-
-
-
-&#x20;   docker build -t royal-feast .
-
-
-
-Configure the database environment variables when starting the container.
-
-
-
-\## Payment Disclaimer
-
-
-
-All online payments are simulated for educational and demonstration purposes. No real money is transferred and no banking credentials are collected.
-
-
-
-\## Project Roadmap
-
-
-
-\- Version 1.0 — Customer-side application
-
-\- Version 2.0 — Admin Dashboard and management modules
-
-\- Version 3.0 — Restaurant owner dashboard
-
-\- Version 4.0 — Delivery partner module
-
-
-
-\## Developer
-
-
-
-\*\*Shaik Mahammad Arif\*\*
-
-
-
-Java Full Stack Developer
-
-
-
-GitHub: https://github.com/shaikmdarif
-
-
-
-\---
-
-
-
-\*Exceptional Taste. Extraordinary Experience.\*
-
+Maintained by [Shaik Mahammad Arif](https://github.com/shaikmdarif). A licence for the original code has not yet been selected. Third-party materials retain their own terms.
